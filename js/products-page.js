@@ -1,6 +1,8 @@
 // 상품 목록: 제품 종류(대분류)·세부 종류(소분류)별로 보기
 //   products.html?cat=portable            → 휴대용 측정기 전체
 //   products.html?cat=portable&sub=DO     → 휴대용 측정기 > DO
+//   products.html?cat=electrode&sub=pH/ORP&sub2=pH → 전극 > pH/ORP > pH
+//     (3단계 분류는 subcategory 에 "pH/ORP > pH" 처럼 " > " 로 이어서 저장)
 //   products.html?brand=istek / ?q=검색어 → 브랜드·검색 결과 (제품 종류와 함께 쓸 수 있음)
 //   &page=2                               → 한 페이지에 PER_PAGE 개씩, 넘치면 페이지 번호로 나눔
 // 제품 종류 목록과 순서는 js/products.js 의 CATEGORIES
@@ -10,6 +12,7 @@
   var params = new URLSearchParams(location.search);
   var catBox = document.getElementById('plistCats');
   var subBox = document.getElementById('plistSubs');
+  var sub2Box = document.getElementById('plistSubs2');
   var grid = document.getElementById('plistGrid');
   var sortSelect = document.getElementById('plistSort');
   var pager = document.getElementById('plistPager');
@@ -29,6 +32,7 @@
     if (brands.indexOf(brand) === -1) brand = ''; // 없는 브랜드면 전체
     var cat = CATEGORIES.find(function (c) { return c.slug === params.get('cat'); }) || null;
     var sub = cat ? (params.get('sub') || '') : '';
+    var sub2 = sub ? (params.get('sub2') || '') : '';
     var sort = params.get('sort') || '';
     if (!sortSelect.querySelector('option[value="' + sort + '"]')) sort = '';
     sortSelect.value = sort;
@@ -42,21 +46,40 @@
       return terms.every(function (t) { return text.indexOf(t) !== -1; });
     }
 
+    // subcategory "pH/ORP > pH" → ['pH/ORP', 'pH'],  "DO" → ['DO', '']
+    function subParts(p) {
+      var i = p.subcategory.indexOf(' > ');
+      return i === -1 ? [p.subcategory, ''] : [p.subcategory.slice(0, i), p.subcategory.slice(i + 3)];
+    }
+
     // 고른 제품 종류의 세부 종류 목록 (상품 순서대로 처음 나오는 순서)
     function subsOf(c) {
       var list = [];
       PRODUCTS.forEach(function (p) {
-        if (p.category === c.name && p.subcategory && list.indexOf(p.subcategory) === -1) list.push(p.subcategory);
+        var s = subParts(p)[0];
+        if (p.category === c.name && s && list.indexOf(s) === -1) list.push(s);
+      });
+      return list;
+    }
+
+    // 고른 세부 종류 아래의 더 작은 종류 목록 (예: 전극 > pH/ORP 아래 pH, ORP …)
+    function subs2Of(c, s) {
+      var list = [];
+      PRODUCTS.forEach(function (p) {
+        var parts = subParts(p);
+        if (p.category === c.name && parts[0] === s && parts[1] && list.indexOf(parts[1]) === -1) list.push(parts[1]);
       });
       return list;
     }
     if (cat && sub && subsOf(cat).indexOf(sub) === -1) sub = '';
+    if (!sub || subs2Of(cat, sub).indexOf(sub2) === -1) sub2 = '';
 
     // 주소를 바꿔 두면 새로고침·뒤로가기·링크 공유해도 같은 목록이 보임
     function updateUrl() {
       var q = new URLSearchParams();
       if (cat) q.set('cat', cat.slug);
       if (sub) q.set('sub', sub);
+      if (sub2) q.set('sub2', sub2);
       if (brand) q.set('brand', brand);
       if (sort) q.set('sort', sort);
       if (query) q.set('q', query);
@@ -80,24 +103,38 @@
     function renderCats() {
       catBox.textContent = '';
       catBox.appendChild(button('tag', '전체', !cat, function () {
-        cat = null; sub = ''; page = 1; updateUrl(); render();
+        cat = null; sub = ''; sub2 = ''; page = 1; updateUrl(); render();
       }));
       CATEGORIES.forEach(function (c) {
         catBox.appendChild(button('tag', c.name, cat === c, function () {
-          cat = c; sub = ''; page = 1; updateUrl(); render();
+          cat = c; sub = ''; sub2 = ''; page = 1; updateUrl(); render();
         }));
       });
 
       subBox.textContent = '';
+      sub2Box.textContent = '';
       var subs = cat ? subsOf(cat) : [];
       subBox.hidden = subs.length < 2; // 세부 종류가 하나뿐이면 굳이 보여 주지 않음
+      sub2Box.hidden = true;
       if (subBox.hidden) return;
       subBox.appendChild(button('chip', '전체', !sub, function () {
-        sub = ''; page = 1; updateUrl(); render();
+        sub = ''; sub2 = ''; page = 1; updateUrl(); render();
       }));
       subs.forEach(function (s) {
         subBox.appendChild(button('chip', s, sub === s, function () {
-          sub = s; page = 1; updateUrl(); render();
+          sub = s; sub2 = ''; page = 1; updateUrl(); render();
+        }));
+      });
+
+      var subs2 = sub ? subs2Of(cat, sub) : [];
+      sub2Box.hidden = subs2.length < 2;
+      if (sub2Box.hidden) return;
+      sub2Box.appendChild(button('chip chip--sm', '전체', !sub2, function () {
+        sub2 = ''; page = 1; updateUrl(); render();
+      }));
+      subs2.forEach(function (s) {
+        sub2Box.appendChild(button('chip chip--sm', s, sub2 === s, function () {
+          sub2 = s; page = 1; updateUrl(); render();
         }));
       });
     }
@@ -114,7 +151,7 @@
     function render() {
       renderCats();
       var title = query ? '"' + query + '" 검색 결과'
-        : cat ? (sub ? cat.name + ' · ' + sub : cat.name)
+        : cat ? [cat.name, sub, sub2].filter(Boolean).join(' · ')
         : brand ? brand + ' 상품' : '전체 상품';
       document.getElementById('plistTitle').textContent = title;
       document.title = title + ' | istek';
@@ -122,7 +159,8 @@
       var items = PRODUCTS.filter(function (p) {
         return (!brand || p.brand === brand)
           && (!cat || p.category === cat.name)
-          && (!sub || p.subcategory === sub)
+          && (!sub || subParts(p)[0] === sub)
+          && (!sub2 || subParts(p)[1] === sub2)
           && matches(p);
       });
       if (sort === 'low') items.sort(byPrice(1));

@@ -16,6 +16,7 @@ function productCard(p) {
   var name = document.createElement('p');
   name.className = 'product__name';
   name.textContent = p.name;
+  name.title = p.name; // 2줄을 넘어 잘린 이름은 마우스를 올리면 전체가 보임
 
   // 사진과 상품명을 누르면 상품 상세 페이지로
   var link = document.createElement('a');
