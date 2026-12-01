@@ -2,13 +2,17 @@
 //   products.html?cat=portable            → 휴대용 측정기 전체
 //   products.html?cat=portable&sub=DO     → 휴대용 측정기 > DO
 //   products.html?brand=istek / ?q=검색어 → 브랜드·검색 결과 (제품 종류와 함께 쓸 수 있음)
+//   &page=2                               → 한 페이지에 PER_PAGE 개씩, 넘치면 페이지 번호로 나눔
 // 제품 종류 목록과 순서는 js/products.js 의 CATEGORIES
 (function () {
+  var PER_PAGE = 12;   // 한 페이지에 보이는 상품 수
+  var PAGE_GROUP = 10; // 페이지 번호를 한 번에 몇 개까지 보여 줄지
   var params = new URLSearchParams(location.search);
   var catBox = document.getElementById('plistCats');
   var subBox = document.getElementById('plistSubs');
   var grid = document.getElementById('plistGrid');
   var sortSelect = document.getElementById('plistSort');
+  var pager = document.getElementById('plistPager');
 
   productsMessage(grid, '상품을 불러오는 중...');
   Products.load().then(start).catch(function (err) {
@@ -30,6 +34,7 @@
     sortSelect.value = sort;
     var query = (params.get('q') || '').trim().slice(0, 100); // 검색어 (헤더 검색창에서 넘어옴)
     var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var page = parseInt(params.get('page'), 10) || 1; // 범위를 벗어나면 render 에서 맞춤
 
     // 검색어의 모든 단어가 상품명·브랜드·분류·한 줄 설명 안에 있는 상품만
     function matches(p) {
@@ -55,6 +60,7 @@
       if (brand) q.set('brand', brand);
       if (sort) q.set('sort', sort);
       if (query) q.set('q', query);
+      if (page > 1) q.set('page', page);
       var s = q.toString();
       history.replaceState(null, '', 'products.html' + (s ? '?' + s : ''));
     }
@@ -74,11 +80,11 @@
     function renderCats() {
       catBox.textContent = '';
       catBox.appendChild(button('tag', '전체', !cat, function () {
-        cat = null; sub = ''; updateUrl(); render();
+        cat = null; sub = ''; page = 1; updateUrl(); render();
       }));
       CATEGORIES.forEach(function (c) {
         catBox.appendChild(button('tag', c.name, cat === c, function () {
-          cat = c; sub = ''; updateUrl(); render();
+          cat = c; sub = ''; page = 1; updateUrl(); render();
         }));
       });
 
@@ -87,11 +93,11 @@
       subBox.hidden = subs.length < 2; // 세부 종류가 하나뿐이면 굳이 보여 주지 않음
       if (subBox.hidden) return;
       subBox.appendChild(button('chip', '전체', !sub, function () {
-        sub = ''; updateUrl(); render();
+        sub = ''; page = 1; updateUrl(); render();
       }));
       subs.forEach(function (s) {
         subBox.appendChild(button('chip', s, sub === s, function () {
-          sub = s; updateUrl(); render();
+          sub = s; page = 1; updateUrl(); render();
         }));
       });
     }
@@ -129,16 +135,55 @@
       count.textContent = items.length;
       countBox.append('총 ', count, '개의 상품');
 
+      var pages = Math.max(1, Math.ceil(items.length / PER_PAGE));
+      if (page < 1 || page > pages) {
+        page = Math.min(Math.max(page, 1), pages);
+        updateUrl();
+      }
+
       grid.textContent = '';
+      renderPager(pages);
       if (!items.length) {
         productsMessage(grid, query ? '검색 결과가 없습니다. 다른 검색어로 찾아보세요.' : '등록된 제품이 없습니다.');
         return;
       }
-      items.forEach(function (p) { grid.appendChild(productCard(p)); });
+      items.slice((page - 1) * PER_PAGE, page * PER_PAGE).forEach(function (p) { grid.appendChild(productCard(p)); });
+    }
+
+    // 페이지 번호: ‹ 1 2 3 … 10 ›  (10페이지씩 묶어서 보여 주고 화살표로 앞뒤 묶음 이동)
+    function renderPager(pages) {
+      pager.textContent = '';
+      pager.hidden = pages < 2;
+      if (pager.hidden) return;
+
+      function go(n) {
+        page = n;
+        updateUrl();
+        render();
+        document.querySelector('.plist-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function pageButton(text, n, label, current) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pager__btn' + (current ? ' is-active' : '');
+        btn.textContent = text;
+        btn.setAttribute('aria-label', label);
+        if (current) btn.setAttribute('aria-current', 'page');
+        if (n === null) btn.disabled = true;
+        else btn.addEventListener('click', function () { go(n); });
+        pager.appendChild(btn);
+      }
+
+      var start = Math.floor((page - 1) / PAGE_GROUP) * PAGE_GROUP + 1;
+      var end = Math.min(start + PAGE_GROUP - 1, pages);
+      pageButton('‹', page > 1 ? page - 1 : null, '이전 페이지');
+      for (var n = start; n <= end; n++) pageButton(String(n), n, n + '페이지', n === page);
+      pageButton('›', page < pages ? page + 1 : null, '다음 페이지');
     }
 
     sortSelect.addEventListener('change', function () {
       sort = sortSelect.value;
+      page = 1;
       updateUrl();
       render();
     });

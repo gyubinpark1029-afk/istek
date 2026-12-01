@@ -779,6 +779,17 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
 .plist-bar__sort select { height: 36px; padding: 0 10px; border: 1px solid #ccc; background: #fff; font: inherit; font-size: 14px; }
 .plist-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px 18px; margin-top: 32px; text-align: left; }
 .plist-grid .product-empty { grid-column: 1 / -1; }
+/* 페이지 번호 */
+.pager { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 64px; }
+.pager[hidden] { display: none; }
+.pager__btn { min-width: 40px; height: 40px; padding: 0 8px; border: 1px solid #d5d9e0; border-radius: 6px; background: #fff; color: #333; font: inherit; font-size: 15px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+.pager__btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+.pager__btn.is-active { border-color: var(--blue); background: var(--blue); color: #fff; font-weight: 700; }
+.pager__btn:disabled { color: #c3c7ce; cursor: default; }
+@media (max-width: 768px) {
+  .pager { gap: 4px; margin-top: 40px; }
+  .pager__btn { min-width: 34px; height: 34px; padding: 0 4px; font-size: 14px; }
+}
 
 @media (max-width: 1024px) {
   .plist-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 14px; }
