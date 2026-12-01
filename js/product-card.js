@@ -26,19 +26,45 @@ function productCard(p) {
 
   var price = document.createElement('p');
   price.className = 'product__price';
-  price.textContent = p.price.toLocaleString('ko-KR') + '원';
+  price.textContent = priceText(p);
+  if (p.status === '품절') {
+    price.classList.add('is-soldout');
+    price.appendChild(soldOutBadge());
+  }
 
-  var addBtn = document.createElement('button');
-  addBtn.type = 'button';
-  addBtn.className = 'product__cart';
-  addBtn.textContent = '장바구니 담기';
-  addBtn.addEventListener('click', function () {
-    Cart.add(p.id, 1);
-    if (confirm('장바구니에 담았습니다.\n장바구니로 이동할까요?')) location.href = 'cart.html';
-  });
+  // 판매중: 장바구니 담기 / 가격문의: 견적 문의 페이지로 / 품절: 누를 수 없음
+  var addBtn;
+  if (p.status === '가격문의') {
+    addBtn = document.createElement('a');
+    addBtn.className = 'product__cart';
+    addBtn.href = 'inquiry.html';
+    addBtn.textContent = '견적 문의';
+  } else {
+    addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'product__cart';
+    if (p.status === '품절') {
+      addBtn.disabled = true;
+      addBtn.textContent = '품절';
+    } else {
+      addBtn.textContent = '장바구니 담기';
+      addBtn.addEventListener('click', function () {
+        Cart.add(p.id, 1);
+        if (confirm('장바구니에 담았습니다.\n장바구니로 이동할까요?')) location.href = 'cart.html';
+      });
+    }
+  }
 
   li.appendChild(link);
   li.appendChild(price);
   li.appendChild(addBtn);
   return li;
+}
+
+// 가격 옆 "품절" 표시 (상품 카드, 상품 상세에서 사용)
+function soldOutBadge() {
+  var b = document.createElement('span');
+  b.className = 'soldout-badge';
+  b.textContent = '품절';
+  return b;
 }

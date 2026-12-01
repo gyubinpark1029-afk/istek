@@ -756,7 +756,23 @@ a.cart-item__name:hover { color: var(--blue); text-decoration: underline; }
 /* ---------- 전체 상품 목록 ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .plist-page .my-title { font-weight: 700; }
-.plist-brands { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 40px; margin-top: 40px; font-size: 18px; font-weight: 700; }
+.plist-cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-top: 40px; }
+.plist-cats .tag { font-size: 18px; }
+/* 세부 종류: 둥근 버튼 */
+.plist-subs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
+.plist-subs[hidden] { display: none; }
+.chip { height: 34px; padding: 0 14px; border: 1px solid #cfd4dc; border-radius: 17px; background: #fff; color: #333; font: inherit; font-size: 14px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+.chip:hover { border-color: var(--blue); color: var(--blue); }
+.chip.is-active { border-color: var(--blue); background: var(--blue); color: #fff; }
+
+/* 품절 · 가격문의 */
+.soldout-badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 4px; background: #e5484d; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0; vertical-align: middle; }
+.is-soldout { color: #999; }
+a.product__cart { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.product__cart:disabled { border-color: #ccc; background: #f3f3f3; color: #999; cursor: default; }
+.pd__notice { margin-top: 24px; padding: 16px; border-radius: 8px; background: #f5f7fb; color: #444; font-size: 15px; line-height: 1.6; }
+.pd__ask { flex: 1; height: 56px; text-decoration: none; }
+.pd__qty-row[hidden], .pd__total[hidden] { display: none; }
 .plist-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 40px; padding-bottom: 14px; border-bottom: 1px solid #333; }
 .plist-bar__count { font-size: 15px; color: #555; }
 .plist-bar__count b { color: var(--blue); }
@@ -770,7 +786,11 @@ a.cart-item__name:hover { color: var(--blue); text-decoration: underline; }
 
 @media (max-width: 768px) {
   .more-box { width: 130px; height: 40px; margin-top: 28px; font-size: 14px; }
-  .plist-brands { gap: 8px 20px; margin-top: 24px; font-size: 16px; }
+  .plist-cats { gap: 6px 18px; margin-top: 24px; }
+  .plist-cats .tag { font-size: 15px; }
+  .plist-subs { gap: 6px; margin-top: 16px; }
+  .chip { height: 32px; padding: 0 12px; font-size: 13px; }
+  .pd__ask { height: 50px; }
   .plist-bar { margin-top: 24px; }
   .plist-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 12px; margin-top: 20px; }
   .plist-bar__sort select { font-size: 16px; } /* iOS 자동 확대 방지 */

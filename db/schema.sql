@@ -119,12 +119,17 @@ alter table public.orders add column if not exists depositor      text;         
 -- ---------- 상품 (products 테이블) ----------
 -- 상품 추가·수정·삭제는 Supabase 대시보드 > Table Editor > products 에서
 --   판매 중지: is_active 를 false 로 (사이트에서 안 보이고 주문도 안 됨, 지난 주문내역은 그대로)
+--   품절·가격문의: sale_status 를 '품절' 또는 '가격문의' 로 (사이트에 보이지만 장바구니·주문은 안 됨)
 --   순서: sort_order 가 작은 상품이 먼저 보임
 create table if not exists public.products (
   id            text primary key,                       -- 상품 고유 번호 (예: istek-1), 상세 주소와 장바구니가 이 번호를 사용하므로 정한 뒤에는 바꾸지 말 것
   brand         text not null,                          -- 브랜드 (메인 #태그와 똑같이: istek, HUMAS, miraest, evergreenTop, analytik-jena)
   name          text not null,                          -- 상품명
-  price         integer not null check (price >= 0),    -- 가격 (원)
+  price         integer not null check (price >= 0),    -- 가격 (원), 가격문의 상품은 0
+  sale_status   text not null default '판매중'
+                check (sale_status in ('판매중', '품절', '가격문의')),  -- 판매 상태
+  category      text,                                   -- 제품 종류 (js/products.js 의 CATEGORIES 이름과 똑같이: 휴대용 측정기 등)
+  subcategory   text,                                   -- 세부 종류 (예: DO, 전도도/염도)
   image         text not null default '',               -- 대표 사진 경로 또는 주소 (비우면 회색 박스)
   images        jsonb not null default '[]',            -- 추가 사진: ["images/products/istek-1-2.jpg"]
   summary       text,                                   -- 상품명 아래 한 줄 소개
@@ -218,7 +223,7 @@ begin
     -- 판매 중인 상품의 현재 가격으로 계산 (주문내역에는 주문한 때의 이름·가격이 그대로 남음)
     select p.name, p.price, p.image into v_name, v_price, v_image
     from public.products p
-    where p.id = v_item ->> 'id' and p.is_active;
+    where p.id = v_item ->> 'id' and p.is_active and p.sale_status = '판매중';
     if not found then
       raise exception '판매하지 않는 상품이 포함되어 있습니다. 장바구니를 확인해 주세요.';
     end if;

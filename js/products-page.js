@@ -1,7 +1,12 @@
-// 전체 상품 목록: products.html?brand=istek 처럼 브랜드를 고르면 그 브랜드만, 없으면 전체 상품
+// 상품 목록: 제품 종류(대분류)·세부 종류(소분류)별로 보기
+//   products.html?cat=portable            → 휴대용 측정기 전체
+//   products.html?cat=portable&sub=DO     → 휴대용 측정기 > DO
+//   products.html?brand=istek / ?q=검색어 → 브랜드·검색 결과 (제품 종류와 함께 쓸 수 있음)
+// 제품 종류 목록과 순서는 js/products.js 의 CATEGORIES
 (function () {
   var params = new URLSearchParams(location.search);
-  var brandBox = document.getElementById('plistBrands');
+  var catBox = document.getElementById('plistCats');
+  var subBox = document.getElementById('plistSubs');
   var grid = document.getElementById('plistGrid');
   var sortSelect = document.getElementById('plistSort');
 
@@ -11,7 +16,6 @@
   });
 
   function start(PRODUCTS) {
-    // 브랜드 목록은 상품 순서(sort_order)대로 처음 나오는 순서
     var brands = [];
     PRODUCTS.forEach(function (p) {
       if (brands.indexOf(p.brand) === -1) brands.push(p.brand);
@@ -19,21 +23,35 @@
 
     var brand = params.get('brand');
     if (brands.indexOf(brand) === -1) brand = ''; // 없는 브랜드면 전체
+    var cat = CATEGORIES.find(function (c) { return c.slug === params.get('cat'); }) || null;
+    var sub = cat ? (params.get('sub') || '') : '';
     var sort = params.get('sort') || '';
     if (!sortSelect.querySelector('option[value="' + sort + '"]')) sort = '';
     sortSelect.value = sort;
     var query = (params.get('q') || '').trim().slice(0, 100); // 검색어 (헤더 검색창에서 넘어옴)
     var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
 
-    // 검색어의 모든 단어가 상품명·브랜드·한 줄 설명 안에 있는 상품만
+    // 검색어의 모든 단어가 상품명·브랜드·분류·한 줄 설명 안에 있는 상품만
     function matches(p) {
-      var text = (p.name + ' ' + p.brand + ' ' + p.summary).toLowerCase();
+      var text = [p.name, p.brand, p.category, p.subcategory, p.summary].join(' ').toLowerCase();
       return terms.every(function (t) { return text.indexOf(t) !== -1; });
     }
+
+    // 고른 제품 종류의 세부 종류 목록 (상품 순서대로 처음 나오는 순서)
+    function subsOf(c) {
+      var list = [];
+      PRODUCTS.forEach(function (p) {
+        if (p.category === c.name && p.subcategory && list.indexOf(p.subcategory) === -1) list.push(p.subcategory);
+      });
+      return list;
+    }
+    if (cat && sub && subsOf(cat).indexOf(sub) === -1) sub = '';
 
     // 주소를 바꿔 두면 새로고침·뒤로가기·링크 공유해도 같은 목록이 보임
     function updateUrl() {
       var q = new URLSearchParams();
+      if (cat) q.set('cat', cat.slug);
+      if (sub) q.set('sub', sub);
       if (brand) q.set('brand', brand);
       if (sort) q.set('sort', sort);
       if (query) q.set('q', query);
@@ -41,40 +59,75 @@
       history.replaceState(null, '', 'products.html' + (s ? '?' + s : ''));
     }
 
-    function renderBrands() {
-      brandBox.textContent = '';
-      [''].concat(brands).forEach(function (b) {
-        var li = document.createElement('li');
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tag' + (b === brand ? ' is-active' : '');
-        btn.setAttribute('aria-pressed', b === brand);
-        btn.textContent = b ? '#' + b : '전체';
-        btn.addEventListener('click', function () {
-          brand = b;
-          updateUrl();
-          render();
-        });
-        li.appendChild(btn);
-        brandBox.appendChild(li);
+    function button(className, text, active, onClick) {
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = className + (active ? ' is-active' : '');
+      btn.setAttribute('aria-pressed', active);
+      btn.textContent = text;
+      btn.addEventListener('click', onClick);
+      li.appendChild(btn);
+      return li;
+    }
+
+    function renderCats() {
+      catBox.textContent = '';
+      catBox.appendChild(button('tag', '전체', !cat, function () {
+        cat = null; sub = ''; updateUrl(); render();
+      }));
+      CATEGORIES.forEach(function (c) {
+        catBox.appendChild(button('tag', c.name, cat === c, function () {
+          cat = c; sub = ''; updateUrl(); render();
+        }));
+      });
+
+      subBox.textContent = '';
+      var subs = cat ? subsOf(cat) : [];
+      subBox.hidden = subs.length < 2; // 세부 종류가 하나뿐이면 굳이 보여 주지 않음
+      if (subBox.hidden) return;
+      subBox.appendChild(button('chip', '전체', !sub, function () {
+        sub = ''; updateUrl(); render();
+      }));
+      subs.forEach(function (s) {
+        subBox.appendChild(button('chip', s, sub === s, function () {
+          sub = s; updateUrl(); render();
+        }));
       });
     }
 
+    // 가격 정렬 (dir 1: 낮은 가격순, -1: 높은 가격순), 가격문의 상품은 맨 뒤로
+    function byPrice(dir) {
+      return function (a, b) {
+        var ai = a.status === '가격문의', bi = b.status === '가격문의';
+        if (ai || bi) return ai - bi;
+        return (a.price - b.price) * dir;
+      };
+    }
+
     function render() {
-      renderBrands();
-      var title = query ? '"' + query + '" 검색 결과' : brand ? brand + ' 상품' : '전체 상품';
+      renderCats();
+      var title = query ? '"' + query + '" 검색 결과'
+        : cat ? (sub ? cat.name + ' · ' + sub : cat.name)
+        : brand ? brand + ' 상품' : '전체 상품';
       document.getElementById('plistTitle').textContent = title;
       document.title = title + ' | istek';
 
-      var items = PRODUCTS.filter(function (p) { return (!brand || p.brand === brand) && matches(p); });
-      if (sort === 'low') items.sort(function (a, b) { return a.price - b.price; });
-      if (sort === 'high') items.sort(function (a, b) { return b.price - a.price; });
+      var items = PRODUCTS.filter(function (p) {
+        return (!brand || p.brand === brand)
+          && (!cat || p.category === cat.name)
+          && (!sub || p.subcategory === sub)
+          && matches(p);
+      });
+      if (sort === 'low') items.sort(byPrice(1));
+      if (sort === 'high') items.sort(byPrice(-1));
       if (sort === 'name') items.sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
 
-      document.getElementById('plistCount').innerHTML = '';
+      var countBox = document.getElementById('plistCount');
+      countBox.textContent = '';
       var count = document.createElement('b');
       count.textContent = items.length;
-      document.getElementById('plistCount').append('총 ', count, '개의 상품');
+      countBox.append('총 ', count, '개의 상품');
 
       grid.textContent = '';
       if (!items.length) {

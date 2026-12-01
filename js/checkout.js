@@ -229,7 +229,7 @@
     }
 
     return Products.load().then(function (list) {
-      PRODUCTS = list;
+      PRODUCTS = list.filter(isBuyable); // 품절·가격문의 상품은 주문 불가
       orderItems = loadItems();
       if (!orderItems.length) {
         emptyBox.hidden = false;

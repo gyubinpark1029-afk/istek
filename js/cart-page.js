@@ -177,7 +177,7 @@
   actions.hidden = total.hidden = true;
   document.getElementById('cartCount').textContent = '불러오는 중...';
   Products.load().then(function (list) {
-    PRODUCTS = list;
+    PRODUCTS = list.filter(isBuyable); // 품절·가격문의 상품은 장바구니에서 정리됨
     render();
   }).catch(function (err) {
     document.getElementById('cartCount').textContent = '';

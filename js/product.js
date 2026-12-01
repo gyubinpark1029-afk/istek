@@ -61,16 +61,24 @@
 
     document.getElementById('pdBrand').textContent = p.brand;
     document.getElementById('pdName').textContent = p.name;
-    document.getElementById('pdPrice').textContent = won(p.price);
+    var priceEl = document.getElementById('pdPrice');
+    priceEl.textContent = priceText(p);
+    if (p.status === '품절') {
+      priceEl.classList.add('is-soldout');
+      var badge = el('span', 'soldout-badge', '품절');
+      priceEl.appendChild(badge);
+    }
     if (p.summary) {
       var summary = document.getElementById('pdSummary');
       summary.textContent = p.summary;
       summary.hidden = false;
     }
 
-    // 상품 정보 표: 브랜드 + specs
+    // 상품 정보 표: 브랜드 + 분류 + specs
     var meta = document.getElementById('pdMeta');
-    [['브랜드', p.brand]].concat(p.specs || []).forEach(function (row) {
+    var rows = [['브랜드', p.brand]];
+    if (p.category) rows.push(['분류', p.category + (p.subcategory ? ' > ' + p.subcategory : '')]);
+    rows.concat(p.specs || []).forEach(function (row) {
       var div = el('div');
       div.appendChild(el('dt', null, row[0]));
       div.appendChild(el('dd', null, row[1]));
@@ -83,6 +91,23 @@
     paragraphs.forEach(function (text) { desc.appendChild(el('p', 'pd-section__text', text)); });
     (p.detailImages || []).forEach(function (src) { desc.appendChild(picture(src, 'pd-section__img')); });
     if (!desc.children.length) desc.appendChild(el('p', 'pd-section__none', '상세 설명을 준비 중입니다. 궁금한 점은 고객센터 (051) 581-4303 으로 문의해 주세요.'));
+
+    // 가격문의·품절 상품: 수량·금액·구매 버튼 대신 안내와 문의 버튼
+    if (!isBuyable(p)) {
+      document.getElementById('pdQtyRow').hidden = true;
+      document.getElementById('pdTotalRow').hidden = true;
+      var buttons = document.getElementById('pdButtons');
+      buttons.textContent = '';
+      var note = el('p', 'pd__notice', p.status === '품절'
+        ? '현재 품절된 상품입니다. 입고 일정은 문의해 주세요.'
+        : '가격은 사양·수량에 따라 달라집니다. 견적 문의를 남겨 주시면 연락드리겠습니다.');
+      var ask = el('a', 'join-form__submit pd__ask', p.status === '품절' ? '입고 문의' : '견적 문의');
+      ask.href = 'inquiry.html';
+      buttons.parentNode.insertBefore(note, buttons);
+      buttons.appendChild(ask);
+      document.getElementById('pdBody').hidden = false;
+      return;
+    }
 
     // 수량과 총 상품금액
     var qtyInput = document.getElementById('pdQty');
