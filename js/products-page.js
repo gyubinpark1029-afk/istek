@@ -5,7 +5,7 @@
 //     (3단계 분류는 subcategory 에 "pH/ORP > pH" 처럼 " > " 로 이어서 저장)
 //   products.html?brand=istek / ?q=검색어 → 브랜드·검색 결과 (제품 종류와 함께 쓸 수 있음)
 //   &page=2                               → 한 페이지에 PER_PAGE 개씩, 넘치면 페이지 번호로 나눔
-// 제품 종류 목록과 순서는 js/products.js 의 CATEGORIES
+// 제품 종류 목록과 순서는 js/products.js 의 CATEGORIES (HUMAS 처럼 브랜드 전용 목록은 BRAND_CATEGORIES)
 (function () {
   var PER_PAGE = 12;   // 한 페이지에 보이는 상품 수
   var PAGE_GROUP = 10; // 페이지 번호를 한 번에 몇 개까지 보여 줄지
@@ -30,7 +30,8 @@
 
     var brand = params.get('brand');
     if (brands.indexOf(brand) === -1) brand = ''; // 없는 브랜드면 전체
-    var cat = CATEGORIES.find(function (c) { return c.slug === params.get('cat'); }) || null;
+    var cats = categoriesFor(brand); // HUMAS 처럼 브랜드 전용 제품 종류가 있으면 그것을 탭으로
+    var cat = cats.find(function (c) { return c.slug === params.get('cat'); }) || null;
     var sub = cat ? (params.get('sub') || '') : '';
     var sub2 = sub ? (params.get('sub2') || '') : '';
     var sort = params.get('sort') || '';
@@ -105,7 +106,7 @@
       catBox.appendChild(button('tag', '전체', !cat, function () {
         cat = null; sub = ''; sub2 = ''; page = 1; updateUrl(); render();
       }));
-      CATEGORIES.forEach(function (c) {
+      cats.forEach(function (c) {
         catBox.appendChild(button('tag', c.name, cat === c, function () {
           cat = c; sub = ''; sub2 = ''; page = 1; updateUrl(); render();
         }));

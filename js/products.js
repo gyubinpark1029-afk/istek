@@ -19,6 +19,21 @@ var CATEGORIES = [
   { slug: 'accessory', name: '액세서리' }
 ];
 
+// 브랜드별로 따로 쓰는 제품 종류: 그 브랜드 상품 목록(products.html?brand=HUMAS)에서는 이 목록이 탭으로 보임
+// 여기 없는 브랜드는 위의 CATEGORIES 를 씀. name 은 products.category 값과 똑같아야 함
+var BRAND_CATEGORIES = {
+  HUMAS: [
+    { slug: 'tms', name: '수질TMS자동측정기' },
+    { slug: 'online', name: '온라인 수질 분석제품' },
+    { slug: 'lab-analyzer', name: '실험실용 분석기' },
+    { slug: 'kit', name: '수질분석키트' }
+  ]
+};
+
+function categoriesFor(brand) {
+  return (brand && BRAND_CATEGORIES[brand]) || CATEGORIES;
+}
+
 // 장바구니에 담고 주문할 수 있는 상품인지
 function isBuyable(p) {
   return p.status === '판매중';
