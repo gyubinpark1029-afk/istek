@@ -85,8 +85,14 @@
       meta.appendChild(div);
     });
 
-    // 상세 설명: 줄바꿈 두 번 = 문단 나누기, detailImages 는 설명 아래에 차례로 표시
+    // 상세 설명: descriptionHtml(표·이미지가 섞인 본문)이 있으면 그것을, 없으면 description 글을 표시
+    // 줄바꿈 두 번 = 문단 나누기, detailImages 는 설명 아래에 차례로 표시
     var desc = document.getElementById('pdDescription');
+    if (p.descriptionHtml) {
+      var rich = el('div', 'pd-rich');
+      rich.appendChild(safeHtml(p.descriptionHtml, p.name));
+      desc.appendChild(rich);
+    }
     var paragraphs = (p.description || '').split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
     paragraphs.forEach(function (text) { desc.appendChild(el('p', 'pd-section__text', text)); });
     (p.detailImages || []).forEach(function (src) { desc.appendChild(picture(src, 'pd-section__img')); });
@@ -142,5 +148,38 @@
     });
 
     document.getElementById('pdBody').hidden = false;
+  }
+
+  // 상세 본문 HTML을 허용한 태그만으로 다시 만들어 돌려줌 (스크립트·이벤트·스타일·링크는 버림)
+  var SAFE_TAGS = ['P', 'BR', 'STRONG', 'EM', 'U', 'HR', 'IMG', 'UL', 'OL', 'LI',
+    'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD', 'SUB', 'SUP'];
+  var DROP_TAGS = ['SCRIPT', 'STYLE', 'TEMPLATE', 'IFRAME', 'OBJECT', 'EMBED', 'svg', 'math'];
+  function safeHtml(html, alt) {
+    var src = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html').body;
+    var out = document.createDocumentFragment();
+    (function copy(from, to) {
+      Array.prototype.forEach.call(from.childNodes, function (n) {
+        if (n.nodeType === 3) { to.appendChild(document.createTextNode(n.nodeValue)); return; }
+        if (n.nodeType !== 1 || DROP_TAGS.indexOf(n.tagName) !== -1) return;
+        if (SAFE_TAGS.indexOf(n.tagName) === -1) { copy(n, to); return; } // 모르는 태그는 글자만 남김
+        var e = document.createElement(n.tagName);
+        if (n.tagName === 'IMG') {
+          var s = n.getAttribute('src') || '';
+          if (!/^images\/[\w\-\/]+\.(jpe?g|png|gif|webp)$/i.test(s)) return; // 우리 사이트 이미지만
+          e.src = s;
+          e.alt = alt;
+          e.loading = 'lazy';
+        }
+        if (n.tagName === 'TD' || n.tagName === 'TH') {
+          ['colspan', 'rowspan'].forEach(function (a) {
+            var v = n.getAttribute(a);
+            if (v && /^\d{1,2}$/.test(v)) e.setAttribute(a, v);
+          });
+        }
+        copy(n, e);
+        to.appendChild(e);
+      });
+    })(src, out);
+    return out;
   }
 })();

@@ -46,6 +46,7 @@ var Products = (function () {
       images: Array.isArray(row.images) ? row.images : [],
       summary: row.summary || '',
       description: row.description || '',
+      descriptionHtml: row.description_html || '',
       specs: Array.isArray(row.specs) ? row.specs : [],
       detailImages: Array.isArray(row.detail_images) ? row.detail_images : []
     };
@@ -57,7 +58,7 @@ var Products = (function () {
       promise = Promise.reject(new Error('서버 연결 준비 중입니다. (js/supabase-config.js 설정 필요)'));
     } else {
       promise = supabaseClient.from('products')
-        .select('id, brand, name, price, sale_status, category, subcategory, image, images, summary, description, specs, detail_images')
+        .select('id, brand, name, price, sale_status, category, subcategory, image, images, summary, description, description_html, specs, detail_images')
         .eq('is_active', true)
         .order('sort_order')
         .order('id')

@@ -722,6 +722,20 @@ a.cart-item__name:hover { color: var(--blue); text-decoration: underline; }
 .pd-section__text { font-size: 15px; line-height: 1.8; white-space: pre-line; overflow-wrap: anywhere; }
 .pd-section__text + .pd-section__text { margin-top: 16px; }
 .pd-section__img { display: block; width: 100%; max-width: 860px; margin: 20px auto 0; }
+/* 상세 본문(기존 사이트에서 옮겨온 표·이미지가 섞인 설명) */
+.pd-rich { font-size: 15px; line-height: 1.8; color: #222; overflow-wrap: anywhere; }
+.pd-rich > * + * { margin-top: 4px; }
+.pd-rich img { display: block; max-width: 100%; height: auto; margin: 12px auto; }
+.pd-rich hr { margin: 28px 0 20px; border: 0; border-top: 1px solid #e5e5e5; }
+.pd-rich ul, .pd-rich ol { padding-left: 1.4em; }
+.pd-rich ul { list-style: disc; }
+.pd-rich ol { list-style: decimal; }
+.pd-rich table { display: block; max-width: 100%; overflow-x: auto; margin: 16px 0; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
+.pd-rich th, .pd-rich td { padding: 8px 12px; border: 1px solid #ddd; vertical-align: top; text-align: left; }
+.pd-rich thead td, .pd-rich th { background: #f5f7fb; }
+.pd-rich td p, .pd-rich th p { margin: 0; }
+.pd-rich td ul, .pd-rich td ol { margin: 0; }
+.pd-rich sub, .pd-rich sup { font-size: .75em; line-height: 0; }
 .pd-section__none { padding: 40px 0; text-align: center; font-size: 15px; color: #888; }
 .pd-guide { padding: 0; }
 .pd-guide dd { font-weight: 400; line-height: 1.6; }
@@ -748,6 +762,9 @@ a.cart-item__name:hover { color: var(--blue); text-decoration: underline; }
   .pd-section { margin-top: 20px; scroll-margin-top: 120px; }
   .pd-section__body { padding: 18px 16px; }
   .pd-section__text { font-size: 14px; }
+  .pd-rich { font-size: 14px; }
+  .pd-rich table { font-size: 13px; }
+  .pd-rich th, .pd-rich td { padding: 6px 8px; }
 }
 
 /* ---------- 더보기 박스 (메인 Recommend 아래) ---------- */
