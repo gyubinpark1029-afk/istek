@@ -51,6 +51,7 @@
       var files = el('div', 'doc-item__files');
       d.files.forEach(function (f) {
         var a = docFileLink(f, 'doc-item__file', '');
+        if (f.label) a.appendChild(el('span', 'doc-item__flabel', f.label));
         a.appendChild(el('span', 'doc-item__fname', f.name));
         if (f.size) a.appendChild(el('span', 'doc-item__fsize', f.size));
         a.setAttribute('aria-label', f.name + ' 내려받기');

@@ -1,6 +1,7 @@
 /*
  * 카탈로그·매뉴얼 목록: data/docs.json (자료실 downloads.html 과 상품 상세에서 사용)
- * 모양: { docs: [{ id, type: 'catalog'|'manual'|'msds', title, category, files: [{ name, size, url }] }],
+ * 모양: { docs: [{ id, type: 'catalog'|'manual'|'msds', title, category, files: [{ name, size, url, label? }] }],
+ *   label = 파일 구분 문구 (예: HUMAS 카탈로그의 '국문'/'영문'/'중문')
  *        products: { '상품 id': ['자료 id', ...] } }
  * PDF 파일은 files/docs/ 에 있음. 자료를 추가하려면 PDF를 그 폴더에 넣고 docs.json 에 한 줄 추가
  */

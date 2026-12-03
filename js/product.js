@@ -93,7 +93,9 @@
         // 같은 종류 자료가 여러 개면(예: MSDS 2개) 자료 제목으로 구분
         var sameType = docs.filter(function (x) { return x.type === d.type; }).length > 1;
         d.files.forEach(function (f, i) {
-          var label = (sameType ? d.title : DOC_TYPES[d.type] + ' 다운로드') + (d.files.length > 1 ? ' ' + (i + 1) : '');
+          // 파일마다 언어 표시가 있으면 "카탈로그 (영문)" 처럼
+          var label = f.label ? DOC_TYPES[d.type] + ' (' + f.label + ')'
+            : (sameType ? d.title : DOC_TYPES[d.type] + ' 다운로드') + (d.files.length > 1 ? ' ' + (i + 1) : '');
           var a = docFileLink(f, 'pd__doc', label);
           a.title = f.name + (f.size ? ' (' + f.size + ')' : '');
           box.appendChild(a);

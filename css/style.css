@@ -695,11 +695,11 @@ a.cart-item__name:hover { color: var(--blue); text-decoration: underline; }
 
 .pd { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; text-align: left; }
 .pd > * { min-width: 0; } /* 긴 내용이 그리드 칸을 밀어내지 않게 */
-.pd__main .pd__img { width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; object-fit: cover; }
+.pd__main .pd__img { width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; object-fit: contain; }
 .pd__thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .pd__thumbs button { padding: 0; border: 2px solid transparent; border-radius: 10px; background: none; cursor: pointer; overflow: hidden; }
 .pd__thumbs button.is-active { border-color: var(--blue); }
-.pd__thumb { display: block; width: 72px; height: 72px; object-fit: cover; }
+.pd__thumb { display: block; width: 72px; height: 72px; object-fit: contain; }
 .pd__brand { font-size: 15px; font-weight: 500; color: var(--blue); }
 .pd__name { margin-top: 10px; font-size: 28px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
 .pd__summary { margin-top: 12px; font-size: 16px; color: #555; overflow-wrap: anywhere; }
@@ -739,7 +739,8 @@ a.cart-item__name:hover { color: var(--blue); text-decoration: underline; }
 .pd-rich ul { list-style: disc; }
 .pd-rich ol { list-style: decimal; }
 .pd-rich table { display: block; max-width: 100%; overflow-x: auto; margin: 16px 0; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
-.pd-rich th, .pd-rich td { padding: 8px 12px; border: 1px solid #ddd; vertical-align: top; text-align: left; }
+.pd-rich th, .pd-rich td { padding: 8px 12px; border: 1px solid #ddd; vertical-align: top; text-align: left; word-break: keep-all; overflow-wrap: anywhere; }
+.pd-rich tr > td:first-child { min-width: 5.5em; }
 .pd-rich thead td, .pd-rich th { background: #f5f7fb; }
 .pd-rich td p, .pd-rich th p { margin: 0; }
 .pd-rich td ul, .pd-rich td ol { margin: 0; }
@@ -826,6 +827,7 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
 .doc-item__file:hover { border-color: var(--blue); color: var(--blue); }
 .doc-item__fname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .doc-item__fsize { flex-shrink: 0; color: #999; }
+.doc-item__flabel { flex-shrink: 0; font-weight: 700; color: var(--blue); }
 /* 상품 상세의 카탈로그·매뉴얼 버튼 */
 .pd__docs { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0; border-bottom: 1px solid #e3e5ea; }
 .pd__docs[hidden] { display: none; }
