@@ -4,7 +4,7 @@
  *
  * 사용법: Products.load().then(function (PRODUCTS) { ... })
  * 한 페이지에서 여러 번 불러도 서버에는 한 번만 요청함
- * 받는 상품 모양: { id, brand, name, price, status, category, subcategory, image, images, summary, description, specs, detailImages }
+ * 받는 상품 모양: { id, brand, name, price, status, category, subcategory, image, images, summary, description, descriptionHtml, options, combos, specs, detailImages }
  * status: '판매중' | '품절' | '가격문의' (판매중만 장바구니·주문 가능)
  */
 
@@ -30,6 +30,78 @@ function priceText(p) {
   return p.price.toLocaleString('ko-KR') + '원';
 }
 
+/*
+ * 구성 선택(옵션)
+ *   p.options = [{ name: 'pH전극 선택', required: true, values: [{ name: 'V-7000', add: 0 }, ...] }]
+ *     add = 기본 가격에 더하는 금액, soldout = 고를 수 없음(note 가 있으면 그 문구, 없으면 '품절')
+ *   p.combos  = [{ opts: ['K300-RC', 'Total kit'], add: 5500, soldout: false }]  (조합형, 필수 옵션이 2개 이상일 때)
+ *     opts 는 필수 옵션들만 순서대로. 조합표가 있으면 필수 옵션 가격은 조합의 add 로, 선택 옵션은 선택지 add 로 계산
+ * 고른 구성 opts = 옵션 순서대로 고른 선택지 이름 (고르지 않은 선택 옵션은 null)
+ * 실제 주문 금액은 서버(place_order)가 같은 규칙으로 다시 계산함
+ */
+function hasOptions(p) {
+  return !!(p.options && p.options.length);
+}
+
+// 필수 옵션들의 위치
+function requiredIndexes(p) {
+  var list = [];
+  (p.options || []).forEach(function (g, i) { if (g.required) list.push(i); });
+  return list;
+}
+
+// 조합표에서 필수 옵션 k번째(0부터)까지 이미 고른 값(prefix)과 맞는 조합들
+function matchingCombos(p, prefix) {
+  return (p.combos || []).filter(function (c) {
+    for (var i = 0; i < prefix.length; i++) if (c.opts[i] !== prefix[i]) return false;
+    return true;
+  });
+}
+
+// 고른 선택지 목록 + 조합 추가금 (잘못된 구성이면 null)
+function pickedValues(p, opts) {
+  var groups = p.options || [];
+  var useCombos = !!(p.combos && p.combos.length);
+  opts = opts || [];
+  if (opts.length > groups.length) return null;
+  var picked = [];
+  var reqPicks = [];
+  for (var i = 0; i < groups.length; i++) {
+    var name = opts[i];
+    if (name == null || name === '') {
+      if (groups[i].required) return null;
+      continue;
+    }
+    var v = groups[i].values.find(function (x) { return x.name === name; });
+    if (!v) return null;
+    var comboPart = useCombos && groups[i].required;
+    if (!comboPart && v.soldout) return null;
+    if (comboPart) reqPicks.push(name);
+    picked.push({ group: groups[i].name, name: v.name, add: comboPart ? 0 : (v.add || 0) });
+  }
+  if (useCombos) {
+    var c = p.combos.find(function (x) { return x.opts.join('\u0000') === reqPicks.join('\u0000'); });
+    if (!c || c.soldout) return null;
+    picked.comboAdd = c.add || 0;
+  }
+  return picked;
+}
+
+function optionsValid(p, opts) {
+  return pickedValues(p, opts) !== null;
+}
+
+// 고른 구성을 반영한 1개 가격
+function unitPrice(p, opts) {
+  var picked = pickedValues(p, opts) || [];
+  return picked.reduce(function (s, v) { return s + v.add; }, p.price + (picked.comboAdd || 0));
+}
+
+// "pH전극 선택: V-7000 / 케이블: 3m" (구성이 없으면 빈 문자열)
+function optionText(p, opts) {
+  return (pickedValues(p, opts) || []).map(function (v) { return v.group + ': ' + v.name; }).join(' / ');
+}
+
 var Products = (function () {
   var promise = null;
 
@@ -47,6 +119,8 @@ var Products = (function () {
       summary: row.summary || '',
       description: row.description || '',
       descriptionHtml: row.description_html || '',
+      options: row.options && Array.isArray(row.options.groups) ? row.options.groups : [],
+      combos: row.options && Array.isArray(row.options.combos) ? row.options.combos : [],
       specs: Array.isArray(row.specs) ? row.specs : [],
       detailImages: Array.isArray(row.detail_images) ? row.detail_images : []
     };
@@ -58,7 +132,7 @@ var Products = (function () {
       promise = Promise.reject(new Error('서버 연결 준비 중입니다. (js/supabase-config.js 설정 필요)'));
     } else {
       promise = supabaseClient.from('products')
-        .select('id, brand, name, price, sale_status, category, subcategory, image, images, summary, description, description_html, specs, detail_images')
+        .select('id, brand, name, price, sale_status, category, subcategory, image, images, summary, description, description_html, options, specs, detail_images')
         .eq('is_active', true)
         .order('sort_order')
         .order('id')

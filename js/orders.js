@@ -65,7 +65,10 @@
           img = el('div', 'order-card__img ph');
         }
         li.appendChild(img);
-        li.appendChild(el('p', 'order-card__name', item.name));
+        var nameBox = el('div', 'order-card__name');
+        nameBox.appendChild(el('p', null, item.name));
+        if (item.options) nameBox.appendChild(el('p', 'order-card__opt', item.options));
+        li.appendChild(nameBox);
         li.appendChild(el('p', 'order-card__qty', (item.qty || 1) + '개'));
         li.appendChild(el('p', 'order-card__price', won((item.price || 0) * (item.qty || 1))));
         list.appendChild(li);

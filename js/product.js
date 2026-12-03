@@ -115,14 +115,107 @@
       return;
     }
 
-    // 수량과 총 상품금액
+    // 구성 선택: 옵션마다 선택 상자 하나 (필수 옵션을 다 골라야 담기·구매 가능)
+    // 조합형(p.combos)은 앞의 필수 옵션을 고르면 다음 필수 옵션에 가능한 선택지만 보임
+    var selects = [];
+    var reqIdx = requiredIndexes(p);
+    var useCombos = !!(p.combos && p.combos.length);
+    function priceLabel(add) {
+      return add > 0 ? ' (+' + won(add) + ')' : add < 0 ? ' (−' + won(-add) + ')' : '';
+    }
+    function fillSelect(gi) {
+      var g = p.options[gi];
+      var sel = selects[gi];
+      var keep = sel.value;
+      sel.textContent = '';
+      var k = reqIdx.indexOf(gi);
+      if (useCombos && k > -1) {
+        var prefix = reqIdx.slice(0, k).map(function (i) { return selects[i].value; });
+        if (prefix.some(function (v) { return !v; })) {
+          sel.appendChild(new Option('- ' + p.options[reqIdx[k - 1]].name + '을(를) 먼저 선택해 주세요 -', ''));
+          sel.disabled = true;
+          return;
+        }
+        sel.disabled = false;
+        sel.appendChild(new Option('- ' + g.name + ' -', ''));
+        var combos = matchingCombos(p, prefix);
+        var last = k === reqIdx.length - 1;
+        var seen = {};
+        combos.forEach(function (c) {
+          var name = c.opts[k];
+          if (seen[name]) return;
+          seen[name] = true;
+          var under = combos.filter(function (x) { return x.opts[k] === name; });
+          var closed = under.every(function (x) { return x.soldout; });
+          var note = (under[0] && under[0].note) || '품절';
+          var label = name + (last ? priceLabel(c.add || 0) : '') + (closed ? ' [' + note + ']' : '');
+          var o = new Option(label, name);
+          o.disabled = closed;
+          sel.appendChild(o);
+        });
+      } else {
+        sel.appendChild(new Option(g.required ? '- ' + g.name + ' -' : '- 선택 안 함 -', ''));
+        g.values.forEach(function (v) {
+          var o = new Option(v.name + priceLabel(v.add || 0) + (v.soldout ? ' [' + (v.note || '품절') + ']' : ''), v.name);
+          o.disabled = !!v.soldout;
+          sel.appendChild(o);
+        });
+      }
+      // 이전에 고른 값이 아직 고를 수 있으면 유지
+      var still = Array.prototype.some.call(sel.options, function (o) { return o.value === keep && keep && !o.disabled; });
+      sel.value = still ? keep : '';
+    }
+    if (hasOptions(p)) {
+      var optBox = document.getElementById('pdOptions');
+      p.options.forEach(function (g, gi) {
+        var field = el('label', 'pd__opt');
+        field.appendChild(el('span', 'pd__opt-name', g.name + (g.required ? ' (필수)' : ' (선택)')));
+        var sel = el('select', 'pd__select');
+        sel.id = 'pdOpt' + gi;
+        sel.addEventListener('change', function () {
+          // 조합형: 바꾼 옵션 뒤의 필수 옵션 목록을 다시 채움
+          if (useCombos && reqIdx.indexOf(gi) > -1) {
+            reqIdx.slice(reqIdx.indexOf(gi) + 1).forEach(function (j) { selects[j].value = ''; fillSelect(j); });
+          }
+          setQty(qty());
+        });
+        field.appendChild(sel);
+        optBox.appendChild(field);
+        selects.push(sel);
+      });
+      p.options.forEach(function (g, gi) { fillSelect(gi); });
+      optBox.hidden = false;
+    }
+    function opts() {
+      return selects.map(function (s) { return s.value || null; });
+    }
+    // 필수 옵션을 안 고른 선택 상자 (다 골랐으면 null)
+    function missingOption() {
+      return selects.find(function (s, i) { return p.options[i].required && !s.value; }) || null;
+    }
+    function checkOptions() {
+      var miss = missingOption();
+      if (!miss) return true;
+      alert(p.options[selects.indexOf(miss)].name + '을(를) 선택해 주세요.');
+      miss.focus();
+      return false;
+    }
+    // 저장할 구성: 옵션이 없는 상품은 빈 목록, 끝의 고르지 않은 선택 옵션은 잘라냄
+    function cartOpts() {
+      var o = opts();
+      while (o.length && o[o.length - 1] === null) o.pop();
+      return o;
+    }
+
+    // 수량과 총 상품금액 (필수 옵션을 다 고르기 전에는 기본 가격 기준)
     var qtyInput = document.getElementById('pdQty');
     function qty() {
       return Math.max(1, Math.min(parseInt(qtyInput.value, 10) || 1, 99));
     }
     function setQty(n) {
       qtyInput.value = Math.max(1, Math.min(n, 99));
-      document.getElementById('pdTotal').textContent = won(p.price * qty());
+      var unit = missingOption() ? p.price : unitPrice(p, opts());
+      document.getElementById('pdTotal').textContent = won(unit * qty());
     }
     document.getElementById('pdMinus').addEventListener('click', function () { setQty(qty() - 1); });
     document.getElementById('pdPlus').addEventListener('click', function () { setQty(qty() + 1); });
@@ -130,17 +223,20 @@
     setQty(1);
 
     document.getElementById('pdCart').addEventListener('click', function () {
-      Cart.add(p.id, qty());
+      if (!checkOptions()) return;
+      Cart.add(p.id, qty(), cartOpts());
       if (confirm('장바구니에 담았습니다.\n장바구니로 이동할까요?')) location.href = 'cart.html';
     });
 
-    // 바로 구매: 고른 수량으로 장바구니에 넣고(이미 있으면 수량을 맞춤) 이 상품만 주문서로
+    // 바로 구매: 고른 구성·수량으로 장바구니에 넣고(이미 있으면 수량을 맞춤) 이 줄만 주문서로
     document.getElementById('pdBuy').addEventListener('click', function () {
-      var inCart = Cart.get().some(function (x) { return x.id === p.id; });
-      if (inCart) Cart.setQty(p.id, qty());
-      else Cart.add(p.id, qty());
+      if (!checkOptions()) return;
+      var key = Cart.keyOf({ id: p.id, opts: cartOpts() });
+      var inCart = Cart.get().some(function (x) { return x.key === key; });
+      if (inCart) Cart.setQty(key, qty());
+      else Cart.add(p.id, qty(), cartOpts());
       try {
-        sessionStorage.setItem('istek-checkout', JSON.stringify([p.id]));
+        sessionStorage.setItem('istek-checkout', JSON.stringify([key]));
       } catch (e) {
         // 저장이 막히면 주문서에서 장바구니 전체가 주문 상품이 됨
       }

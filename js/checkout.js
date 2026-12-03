@@ -2,7 +2,7 @@
 (function () {
   // TODO: 실제 입금 계좌로 바꾸기 (예: '부산은행 000-0000-0000-00 (예금주: 이스텍)')
   var BANK_INFO = '[입금 계좌 준비 중] 주문 후 담당자가 연락드려 안내해 드립니다.';
-  var CHECKOUT_KEY = 'istek-checkout'; // 장바구니에서 넘겨준 주문할 상품 id 목록
+  var CHECKOUT_KEY = 'istek-checkout'; // 장바구니에서 넘겨준 주문할 줄의 key 목록 (cart.js 참고)
 
   var form = document.getElementById('checkoutForm');
   var emptyBox = document.getElementById('checkoutEmpty');
@@ -43,7 +43,7 @@
       : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
   }
 
-  // 장바구니에서 고른 상품 id (없으면 장바구니 전체)
+  // 장바구니에서 고른 줄의 key (없으면 장바구니 전체)
   function selectedIds() {
     try {
       var ids = JSON.parse(sessionStorage.getItem(CHECKOUT_KEY));
@@ -57,9 +57,11 @@
     var ids = selectedIds();
     var list = [];
     Cart.get().forEach(function (x) {
-      if (ids && ids.indexOf(x.id) === -1) return;
+      if (ids && ids.indexOf(x.key) === -1) return;
       var p = PRODUCTS.find(function (q) { return q.id === x.id; });
-      if (p) list.push({ product: p, qty: x.qty });
+      if (p && optionsValid(p, x.opts)) {
+        list.push({ key: x.key, product: p, opts: x.opts, qty: x.qty, unit: unitPrice(p, x.opts) });
+      }
     });
     return list;
   }
@@ -79,12 +81,16 @@
         img = el('div', 'order-card__img ph');
       }
       li.appendChild(img);
-      li.appendChild(el('p', 'order-card__name', p.name));
+      var nameBox = el('div', 'order-card__name');
+      nameBox.appendChild(el('p', null, p.name));
+      var opt = optionText(p, it.opts);
+      if (opt) nameBox.appendChild(el('p', 'order-card__opt', opt));
+      li.appendChild(nameBox);
       li.appendChild(el('p', 'order-card__qty', it.qty + '개'));
-      li.appendChild(el('p', 'order-card__price', won(p.price * it.qty)));
+      li.appendChild(el('p', 'order-card__price', won(it.unit * it.qty)));
       ul.appendChild(li);
     });
-    var sum = orderItems.reduce(function (s, it) { return s + it.product.price * it.qty; }, 0);
+    var sum = orderItems.reduce(function (s, it) { return s + it.unit * it.qty; }, 0);
     document.getElementById('checkoutCount').textContent = '(' + orderItems.length + '개)';
     document.getElementById('checkoutSubtotal').textContent = won(sum);
     document.getElementById('checkoutTotal').textContent = won(sum);
@@ -182,10 +188,12 @@
     submitBtn.disabled = true;
     submitBtn.textContent = '주문 처리 중...';
     var orderNo;
-    // 상품 번호와 수량만 보내고, 이름·가격은 서버가 products 테이블에서 직접 확인
+    // 상품 번호·고른 구성·수량만 보내고, 이름·가격은 서버가 products 테이블에서 직접 확인
     supabaseClient.rpc('place_order', {
       p_items: orderItems.map(function (it) {
-        return { id: it.product.id, qty: it.qty };
+        var item = { id: it.product.id, qty: it.qty };
+        if (it.opts && it.opts.length) item.opts = it.opts;
+        return item;
       }),
       p_receiver_name: name,
       p_receiver_phone: phone,
@@ -199,7 +207,7 @@
       orderNo = res.data;
 
       // 주문한 상품은 장바구니에서 빼기
-      Cart.remove(orderItems.map(function (it) { return it.product.id; }));
+      Cart.remove(orderItems.map(function (it) { return it.key; }));
       try { sessionStorage.removeItem(CHECKOUT_KEY); } catch (err) {}
 
       // 완료 화면에는 서버가 계산해 저장한 결제금액을 표시 (못 불러오면 화면의 금액)
