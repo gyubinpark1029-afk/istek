@@ -85,6 +85,20 @@
       meta.appendChild(div);
     });
 
+    // 카탈로그·매뉴얼 다운로드 버튼 (data/docs.json 에 이 상품과 연결된 자료가 있으면)
+    Docs.load().then(function (data) {
+      var box = document.getElementById('pdDocs');
+      Docs.forProduct(data, p.id).forEach(function (d) {
+        d.files.forEach(function (f, i) {
+          var label = DOC_TYPES[d.type] + (d.files.length > 1 ? ' ' + (i + 1) : '') + ' 다운로드';
+          var a = docFileLink(f, 'pd__doc', label);
+          a.title = f.name + (f.size ? ' (' + f.size + ')' : '');
+          box.appendChild(a);
+        });
+      });
+      box.hidden = !box.children.length;
+    }).catch(function () { /* 자료 목록을 못 불러와도 상품 화면은 그대로 */ });
+
     // 상세 설명: descriptionHtml(표·이미지가 섞인 본문)이 있으면 그것을, 없으면 description 글을 표시
     // 줄바꿈 두 번 = 문단 나누기, detailImages 는 설명 아래에 차례로 표시
     var desc = document.getElementById('pdDescription');
