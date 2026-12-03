@@ -912,6 +912,16 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
 .inquiry__link { margin-left: 6px; font-size: 13px; color: #888; text-decoration: underline; }
 .inquiry .cart-total__buttons button { width: 100%; max-width: 320px; }
 .inquiry .checkout-done p + p { margin-top: 10px; }
+/* 견적 문의 버튼으로 들어왔을 때 보이는 문의 상품 */
+.inq-product { display: flex; align-items: center; gap: 12px; max-width: 560px; box-sizing: border-box; margin-bottom: 24px; padding: 12px 16px; border-radius: 8px; background: #f5f7fb; }
+.inq-product__item { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+.inq-product__item img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 6px; flex: none; }
+.inq-product__item span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.inq-product__item small { font-size: 13px; color: #777; }
+.inq-product__item strong { font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+.inq-product__item:hover strong { color: var(--blue); text-decoration: underline; }
+.inq-product__remove { flex: none; padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px; background: #fff; font-size: 13px; color: #555; cursor: pointer; }
+.inq-product__remove:hover { border-color: #999; }
 
 @media (max-width: 768px) {
   .inquiry .field select, .inquiry .field textarea { font-size: 16px; }

@@ -27,6 +27,67 @@
     });
   }).catch(function () {});
 
+  // 상품의 견적 문의 버튼으로 들어온 경우 (inquiry.html?product=상품id[&ask=stock])
+  // 문의할 상품을 위에 보여 주고, 문의 유형·제목을 채워 두고, 접수할 때 내용 맨 앞에 상품명·주소를 붙임
+  var product = null;
+  var params = new URLSearchParams(location.search);
+  var productId = params.get('product');
+  var askStock = params.get('ask') === 'stock';
+  var MAX_CONTENT = 3000;
+
+  function productHeader() {
+    var url = location.origin + location.pathname.replace(/inquiry\.html$/, '') + 'product.html?id=' + encodeURIComponent(product.id);
+    return '[문의 상품] ' + (product.brand ? product.brand + ' ' : '') + product.name + '\n' + url + '\n\n';
+  }
+
+  function showProduct() {
+    var box = document.getElementById('inqProduct');
+    box.textContent = '';
+    var link = document.createElement('a');
+    link.className = 'inq-product__item';
+    link.href = 'product.html?id=' + encodeURIComponent(product.id);
+    if (product.image) {
+      var img = document.createElement('img');
+      img.src = product.image;
+      img.alt = '';
+      link.appendChild(img);
+    }
+    var text = document.createElement('span');
+    var label = document.createElement('small');
+    label.textContent = '문의 상품' + (product.brand ? ' · ' + product.brand : '');
+    var name = document.createElement('strong');
+    name.textContent = product.name;
+    text.appendChild(label);
+    text.appendChild(name);
+    link.appendChild(text);
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'inq-product__remove';
+    remove.textContent = '상품 빼기';
+    remove.addEventListener('click', function () {
+      product = null;
+      box.hidden = true;
+      form.elements.content.maxLength = MAX_CONTENT;
+    });
+    box.appendChild(link);
+    box.appendChild(remove);
+    box.hidden = false;
+    // 내용 칸 글자 수 제한: 붙일 상품 정보만큼 줄여서 서버 제한(3000자)을 넘지 않게
+    form.elements.content.maxLength = MAX_CONTENT - productHeader().length;
+  }
+
+  if (productId) {
+    supabaseClient.from('products').select('id, brand, name, image').eq('id', productId).maybeSingle().then(function (r) {
+      if (!r.data) return;
+      product = r.data;
+      showProduct();
+      var type = askStock ? '제품 문의' : '견적 문의';
+      if (!form.elements.type.value) form.elements.type.value = type;
+      if (!form.elements.title.value) form.elements.title.value = ((askStock ? '[입고 문의] ' : '[견적 문의] ') + product.name).slice(0, 100);
+      if (!form.elements.content.value && askStock) form.elements.content.value = '입고 예정일을 알고 싶습니다.\n';
+    }).catch(function () { /* 상품을 못 불러와도 일반 문의로 진행 */ });
+  }
+
   // 입력하면 해당 칸의 오류 문구 지우기
   Array.prototype.forEach.call(form.querySelectorAll('input, select, textarea'), function (el) {
     el.addEventListener('input', function () {
@@ -88,7 +149,7 @@
       p_phone: phone,
       p_email: email,
       p_title: title,
-      p_content: content
+      p_content: product ? (productHeader() + content).slice(0, MAX_CONTENT) : content
     }).then(function (res) {
       if (res.error) throw res.error;
       form.hidden = true;

@@ -39,7 +39,7 @@ function productCard(p) {
   if (p.status === '가격문의') {
     addBtn = document.createElement('a');
     addBtn.className = 'product__cart';
-    addBtn.href = 'inquiry.html';
+    addBtn.href = 'inquiry.html?product=' + encodeURIComponent(p.id);
     addBtn.textContent = '견적 문의';
   } else if (p.status === '판매중' && requiredIndexes(p).length) {
     addBtn = document.createElement('a');

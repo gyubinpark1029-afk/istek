@@ -128,7 +128,7 @@
         ? '현재 품절된 상품입니다. 입고 일정은 문의해 주세요.'
         : '가격은 사양·수량에 따라 달라집니다. 견적 문의를 남겨 주시면 연락드리겠습니다.');
       var ask = el('a', 'join-form__submit pd__ask', p.status === '품절' ? '입고 문의' : '견적 문의');
-      ask.href = 'inquiry.html';
+      ask.href = 'inquiry.html?product=' + encodeURIComponent(p.id) + (p.status === '품절' ? '&ask=stock' : '');
       buttons.parentNode.insertBefore(note, buttons);
       buttons.appendChild(ask);
       document.getElementById('pdBody').hidden = false;
