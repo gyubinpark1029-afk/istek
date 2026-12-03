@@ -816,6 +816,7 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
 .doc-item__type { flex-shrink: 0; width: 72px; padding: 4px 0; border-radius: 4px; text-align: center; font-size: 12px; font-weight: 700; }
 .doc-item__type--catalog { background: #eaf0fb; color: var(--blue); }
 .doc-item__type--manual { background: #f1f3f5; color: #444; }
+.doc-item__type--msds { background: #fff4e5; color: #b45309; }
 .doc-item__info { flex: 1; min-width: 0; }
 .doc-item__title { font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
 .doc-item__cat { margin-top: 2px; font-size: 13px; color: #888; }

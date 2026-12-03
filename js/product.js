@@ -88,9 +88,12 @@
     // 카탈로그·매뉴얼 다운로드 버튼 (data/docs.json 에 이 상품과 연결된 자료가 있으면)
     Docs.load().then(function (data) {
       var box = document.getElementById('pdDocs');
-      Docs.forProduct(data, p.id).forEach(function (d) {
+      var docs = Docs.forProduct(data, p.id);
+      docs.forEach(function (d) {
+        // 같은 종류 자료가 여러 개면(예: MSDS 2개) 자료 제목으로 구분
+        var sameType = docs.filter(function (x) { return x.type === d.type; }).length > 1;
         d.files.forEach(function (f, i) {
-          var label = DOC_TYPES[d.type] + (d.files.length > 1 ? ' ' + (i + 1) : '') + ' 다운로드';
+          var label = (sameType ? d.title : DOC_TYPES[d.type] + ' 다운로드') + (d.files.length > 1 ? ' ' + (i + 1) : '');
           var a = docFileLink(f, 'pd__doc', label);
           a.title = f.name + (f.size ? ' (' + f.size + ')' : '');
           box.appendChild(a);

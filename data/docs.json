@@ -883,6 +883,32 @@
      "url": "files/docs/92247d48d97cb.pdf"
     }
    ]
+  },
+  {
+   "id": "msds-172787274",
+   "type": "msds",
+   "title": "K300-RC-Total 총잔류염소 MSDS",
+   "category": "국문",
+   "files": [
+    {
+     "name": "istek-총잔류염소 (K300-RC-T100) MSDS.pdf",
+     "size": "89KB",
+     "url": "files/docs/1b6a0eb0235d1.pdf"
+    }
+   ]
+  },
+  {
+   "id": "msds-172787264",
+   "type": "msds",
+   "title": "K300-RC-Free 유리잔류염소 MSDS",
+   "category": "국문",
+   "files": [
+    {
+     "name": "istek-유리잔류염소 (K300-RC-F100) MSDS.pdf",
+     "size": "89KB",
+     "url": "files/docs/f86fcebeee898.pdf"
+    }
+   ]
   }
  ],
  "products": {
@@ -904,6 +930,10 @@
   "istek-p15": [
    "catalog-170574916",
    "manual-172156324"
+  ],
+  "istek-p151": [
+   "msds-172787274",
+   "msds-172787264"
   ],
   "istek-p16": [
    "catalog-170574883",
@@ -950,7 +980,9 @@
    "manual-172160869"
   ],
   "istek-p27": [
-   "catalog-172239627"
+   "catalog-172239627",
+   "msds-172787274",
+   "msds-172787264"
   ],
   "istek-p28": [
    "catalog-172239709"

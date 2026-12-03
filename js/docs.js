@@ -1,10 +1,11 @@
 /*
  * 카탈로그·매뉴얼 목록: data/docs.json (자료실 downloads.html 과 상품 상세에서 사용)
- * 모양: { docs: [{ id, type: 'catalog'|'manual', title, category, files: [{ name, size, url }] }],
+ * 모양: { docs: [{ id, type: 'catalog'|'manual'|'msds', title, category, files: [{ name, size, url }] }],
  *        products: { '상품 id': ['자료 id', ...] } }
  * PDF 파일은 files/docs/ 에 있음. 자료를 추가하려면 PDF를 그 폴더에 넣고 docs.json 에 한 줄 추가
  */
-var DOC_TYPES = { catalog: '카탈로그', manual: '매뉴얼' };
+var DOC_TYPES = { catalog: '카탈로그', manual: '매뉴얼', msds: 'MSDS' };
+var DOC_ORDER = ['catalog', 'manual', 'msds'];
 
 var Docs = (function () {
   var promise = null;
@@ -19,12 +20,12 @@ var Docs = (function () {
     return promise;
   }
 
-  // 상품에 연결된 자료 (카탈로그 먼저)
+  // 상품에 연결된 자료 (카탈로그 → 매뉴얼 → MSDS 순)
   function forProduct(data, id) {
     return (data.products[id] || []).map(function (docId) {
       return data.docs.find(function (d) { return d.id === docId; });
     }).filter(Boolean).sort(function (a, b) {
-      return (a.type === 'catalog' ? 0 : 1) - (b.type === 'catalog' ? 0 : 1);
+      return DOC_ORDER.indexOf(a.type) - DOC_ORDER.indexOf(b.type);
     });
   }
 
