@@ -36,6 +36,7 @@
     }
 
     document.title = p.name + ' | istek';
+    setSeo(p);
 
     // 이미지: image(대표) + images(추가 사진). 2장 이상이면 작은 사진을 눌러 바꿔 보기
     var main = document.getElementById('pdMain');
@@ -296,5 +297,37 @@
       });
     })(src, out);
     return out;
+  }
+
+  // 검색엔진용: 상품마다 설명·대표 주소·사진을 바꿔 넣음 (구글은 스크립트를 실행해서 읽음.
+  // 카카오톡·페이스북 미리보기는 스크립트를 안 돌리므로 product.html의 기본 문구가 보임)
+  function setSeo(p) {
+    var text = p.summary || p.description || '';
+    if (!text && p.descriptionHtml) {
+      text = new DOMParser().parseFromString(p.descriptionHtml, 'text/html').body.textContent || '';
+    }
+    text = text.replace(/\s+/g, ' ').trim();
+    var desc = [p.brand, p.name, p.category].filter(Boolean).join(' · ') + (text ? ' - ' + text : '');
+    if (desc.length > 155) desc = desc.slice(0, 154) + '…';
+    var url = location.origin + location.pathname + '?id=' + encodeURIComponent(p.id);
+    var img = p.image ? new URL(p.image, location.href).href : '';
+
+    function meta(attr, key, value) {
+      if (!value) return;
+      var m = document.head.querySelector('meta[' + attr + '="' + key + '"]');
+      if (!m) { m = document.createElement('meta'); m.setAttribute(attr, key); document.head.appendChild(m); }
+      m.setAttribute('content', value);
+    }
+    meta('name', 'description', desc);
+    meta('property', 'og:title', document.title);
+    meta('property', 'og:description', desc);
+    meta('property', 'og:url', url);
+    if (img) {
+      meta('property', 'og:image', img);
+      document.head.querySelectorAll('meta[property="og:image:width"], meta[property="og:image:height"]').forEach(function (m) { m.remove(); });
+    }
+    var link = document.head.querySelector('link[rel="canonical"]');
+    if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
+    link.href = url;
   }
 })();
