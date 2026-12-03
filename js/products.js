@@ -8,7 +8,7 @@
  * status: '판매중' | '품절' | '가격문의' (판매중만 장바구니·주문 가능)
  */
 
-// 제품 종류(대분류): 메뉴·상품 목록에 이 순서로 보임. 주소는 products.html?cat=portable
+// 제품 종류(대분류): 상품 목록의 탭에 이 순서로 보임 (사이드 메뉴에는 없음). 주소는 products.html?cat=portable
 // name 은 Supabase products.category 값과 똑같아야 함
 var CATEGORIES = [
   { slug: 'portable', name: '휴대용 측정기' },
