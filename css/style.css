@@ -971,3 +971,26 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
   .searchbar input, .searchbar__submit { height: 44px; }
   .searchbar__submit { padding: 0 16px; }
 }
+
+/* ---------- 관리자 페이지 (admin.html) ---------- */
+.admin-counts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.admin-count { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #ccc; background: #fff; font: inherit; font-size: 14px; color: #555; cursor: pointer; }
+.admin-count b { color: var(--blue); }
+.admin-count.is-active { border-color: var(--blue); background: var(--blue); color: #fff; }
+.admin-count.is-active b { color: #fff; }
+.admin-search { flex: 1; min-width: 200px; }
+.admin-info { padding: 10px 20px 4px; font-size: 14px; color: #444; }
+.admin-line { margin: 3px 0; line-height: 1.5; }
+.admin-line b { display: inline-block; min-width: 64px; color: #222; }
+.admin-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.admin-select { height: 34px; padding: 0 8px; border: 1px solid #ccc; background: #fff; font: inherit; font-size: 13px; }
+.admin-btn { height: 34px; padding: 0 14px; border: 1px solid #bbb; background: #fff; font: inherit; font-size: 13px; color: #444; cursor: pointer; }
+.admin-btn:hover { border-color: #888; }
+.admin-btn:disabled { opacity: .5; cursor: default; }
+.admin-btn--main { border-color: var(--blue); background: var(--blue); color: #fff; }
+.admin-btn--danger { border-color: #c0392b; color: #c0392b; }
+@media (max-width: 640px) {
+  .admin-info { padding: 10px 16px 4px; }
+  .admin-foot { justify-content: flex-start; }
+}

@@ -35,6 +35,12 @@ Deno.serve(async (req) => {
       .from('orders').select('order_no').eq('order_no', orderNo).maybeSingle();
     if (!mine) return reply({ error: '주문을 찾을 수 없습니다.' }, 404);
 
+    // 관리자(admins 명단)는 배송이 시작된 주문도 환불할 수 있음. 일반 회원은 '배송준비중'만
+    const { data: isAdmin } = await userClient.rpc('is_admin');
+    const allowed = isAdmin
+      ? ['배송준비중', '배송중', '배송완료', '교환', '반품']
+      : ['배송준비중'];
+
     // 결제 키는 서버 권한으로 읽음
     const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
     const { data: order, error: readError } = await admin
@@ -44,7 +50,7 @@ Deno.serve(async (req) => {
       return reply({ error: '주문의 결제 정보를 읽지 못했습니다. (' + readError.message + ')' }, 500);
     }
     if (!order) return reply({ error: '주문을 찾을 수 없습니다.' }, 404);
-    if (order.status !== '배송준비중' || order.payment_method !== '카드' || !order.payment_key) {
+    if (!allowed.includes(order.status) || order.payment_method !== '카드' || !order.payment_key) {
       return reply({ error: '사이트에서 취소할 수 없는 주문입니다. 고객센터로 문의해 주세요.' }, 409);
     }
 
