@@ -80,7 +80,51 @@
       foot.appendChild(el('b', null, won(o.total_price)));
       card.appendChild(foot);
 
+      // 취소 가능: 결제 전(결제대기·입금전) 또는 카드 결제 후 배송 준비 중
+      var cancelable = o.status === '결제대기' || o.status === '입금전'
+        || (o.status === '배송준비중' && o.payment_method === '카드');
+      if (cancelable) {
+        var btn = el('button', 'order-card__cancel', '주문 취소');
+        btn.type = 'button';
+        btn.addEventListener('click', function () { cancelOrder(o, btn); });
+        foot.appendChild(btn);
+      }
+
       rows.appendChild(card);
+    });
+  }
+
+  // 주문 취소: 결제 전 주문은 바로 취소, 카드 결제된 주문은 서버(Edge Function)가 토스에 환불을 요청
+  function cancelOrder(o, btn) {
+    var paid = o.status === '배송준비중';
+    var text = paid
+      ? '주문 [' + o.order_no + ']을 취소하고 ' + won(o.total_price) + '을 환불받으시겠습니까?'
+      : '주문 [' + o.order_no + ']을 취소하시겠습니까?';
+    if (!confirm(text)) return;
+
+    btn.disabled = true;
+    btn.textContent = '취소 처리 중...';
+
+    var request = paid
+      ? supabaseClient.functions.invoke('cancel-payment', { body: { orderNo: o.order_no } })
+        .then(function (r) {
+          if (!r.error) return;
+          // 서버가 보낸 오류 메시지 꺼내기
+          var ctx = r.error.context;
+          return (ctx && ctx.json ? ctx.json() : Promise.resolve({})).then(function (b) {
+            throw new Error(b.error || '주문 취소 중 문제가 발생했습니다.');
+          }, function () { throw new Error('주문 취소 중 문제가 발생했습니다.'); });
+        })
+      : supabaseClient.rpc('cancel_my_order', { p_order_no: o.order_no })
+        .then(function (r) { if (r.error) throw r.error; });
+
+    request.then(function () {
+      alert(paid ? '주문이 취소되었습니다. 카드 환불은 카드사에 따라 영업일 기준 며칠이 걸릴 수 있습니다.' : '주문이 취소되었습니다.');
+      load();
+    }).catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = '주문 취소';
+      alert(err.message);
     });
   }
 
@@ -93,7 +137,7 @@
     }
 
     var q = supabaseClient.from('orders')
-      .select('order_no, status, items, total_price, created_at')
+      .select('order_no, status, payment_method, items, total_price, created_at')
       .order('created_at', { ascending: false });
     if (from) q = q.gte('created_at', new Date(from + 'T00:00:00').toISOString());
     if (to) {

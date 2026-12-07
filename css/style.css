@@ -572,6 +572,9 @@ a.join-form__submit { display: flex; align-items: center; justify-content: cente
 .order-card__price { width: 120px; text-align: right; font-size: 15px; font-weight: 700; }
 .order-card__foot { padding: 0 20px 16px; text-align: right; font-size: 14px; color: #555; }
 .order-card__foot b { margin-left: 6px; font-size: 16px; color: var(--blue); }
+.order-card__cancel { margin-left: 14px; padding: 6px 12px; border: 1px solid #bbb; background: #fff; font: inherit; font-size: 13px; color: #555; cursor: pointer; }
+.order-card__cancel:hover { border-color: #888; color: #222; }
+.order-card__cancel:disabled { opacity: .5; cursor: default; }
 
 @media (max-width: 768px) {
   .order-filter { padding: 14px; }
