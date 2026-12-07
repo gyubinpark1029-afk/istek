@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>결제 | istek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section class="section profile-page">
+    <h2 class="my-title">결제</h2>
+    <div class="order-list checkout-done" id="payWait">
+      <p class="checkout-done__title">결제를 확인하는 중입니다...</p>
+      <p class="order-notice">잠시만 기다려 주세요. 이 화면을 닫지 마세요.</p>
+    </div>
+    <div class="order-list checkout-done" id="payDone" hidden>
+      <p class="checkout-done__title">결제가 완료되었습니다.</p>
+      <dl class="checkout-info">
+        <div><dt>주문번호</dt><dd id="doneNo"></dd></div>
+        <div><dt>결제금액</dt><dd id="doneTotal"></dd></div>
+      </dl>
+      <p class="order-notice">· 배송 준비를 시작합니다. 주문 상태는 주문내역에서 확인하실 수 있습니다.</p>
+      <div class="cart-total__buttons">
+        <a href="index.html" class="join-form__sub checkout-back">쇼핑 계속하기</a>
+        <a href="orders.html" class="join-form__submit">주문내역 보기</a>
+      </div>
+    </div>
+    <div class="order-list checkout-done" id="payError" hidden>
+      <p class="checkout-done__title" style="color:#c0392b">결제를 완료하지 못했습니다.</p>
+      <p class="order-notice" id="payErrorMsg"></p>
+      <div class="cart-total__buttons">
+        <a href="cart.html" class="join-form__sub checkout-back">장바구니로</a>
+        <a href="orders.html" class="join-form__submit">주문내역 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/payment-success.js"></script>
+</body>
+</html>

@@ -163,7 +163,8 @@
     var phoneError = !phone ? '연락처를 입력해 주세요.'
       : !/^01[0-9]-?\d{3,4}-?\d{4}$/.test(phone) ? '연락처 형식이 올바르지 않습니다. (예: 010-1234-5678)' : '';
     var addressError = address ? '' : '주소 검색으로 배송 주소를 입력해 주세요.';
-    var depositorError = depositor ? '' : '입금자명을 입력해 주세요.';
+    var method = form.payment.value; // '카드' 또는 '무통장입금'
+    var depositorError = method === '카드' || depositor ? '' : '입금자명을 입력해 주세요.';
     setMsg(form.receiverName, nameError);
     setMsg(form.receiverPhone, phoneError);
     setMsg(form.addressDetail, addressError);
@@ -201,10 +202,13 @@
       p_address: address,
       p_address_detail: form.addressDetail.value.trim(),
       p_memo: form.memo.value.trim(),
-      p_depositor: depositor
+      p_depositor: depositor,
+      p_payment_method: method
     }).then(function (res) {
       if (res.error) throw res.error;
       orderNo = res.data;
+
+      if (method === '카드') return startCardPayment(orderNo, name, total);
 
       // 주문한 상품은 장바구니에서 빼기
       Cart.remove(orderItems.map(function (it) { return it.key; }));
@@ -214,6 +218,7 @@
       return supabaseClient.from('orders').select('total_price').eq('order_no', orderNo).maybeSingle()
         .then(function (r) { return r.data ? r.data.total_price : total; }, function () { return total; });
     }).then(function (paid) {
+      if (method === '카드') return; // 결제창으로 이동 중
       document.getElementById('doneNo').textContent = orderNo;
       document.getElementById('doneTotal').textContent = won(paid);
       document.getElementById('doneBank').textContent = BANK_INFO;
@@ -223,10 +228,54 @@
       window.scrollTo(0, 0);
     }).catch(function (err) {
       submitBtn.disabled = false;
-      submitBtn.textContent = '주문하기';
-      msg.textContent = '주문 중 문제가 발생했습니다. (' + err.message + ')';
+      togglePayment();
+      msg.textContent = err.code && /^(USER_CANCEL|PAY_PROCESS_CANCELED)$/.test(err.code)
+        ? '결제가 취소되었습니다. 다시 시도해 주세요.'
+        : '주문 중 문제가 발생했습니다. (' + err.message + ')';
     });
   });
+
+  // 결제수단에 따라 입금 안내 / 결제창 안내 전환
+  function togglePayment() {
+    var card = form.payment.value === '카드';
+    document.getElementById('cardInfo').hidden = !card;
+    document.getElementById('bankBox').hidden = card;
+    submitBtn.textContent = card ? '결제하기' : '주문하기';
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="payment"]'), function (r) {
+    r.addEventListener('change', togglePayment);
+  });
+  togglePayment();
+
+  // 카드 결제: 주문(결제대기)을 만든 뒤 토스페이먼츠 결제창 열기
+  // 결제금액은 화면 값이 아니라 서버가 저장한 total_price 를 사용. 승인도 서버(Edge Function)가 금액을 다시 확인함.
+  function startCardPayment(orderNo, buyerName, fallbackTotal) {
+    return supabaseClient.from('orders').select('total_price').eq('order_no', orderNo).maybeSingle()
+      .then(function (r) {
+        var amount = r.data ? r.data.total_price : fallbackTotal;
+        // 결제 성공 페이지에서 장바구니를 비울 수 있게 기억
+        try {
+          localStorage.setItem('istek-pending-pay', JSON.stringify({
+            orderNo: orderNo,
+            ids: orderItems.map(function (it) { return it.product.id; })
+          }));
+        } catch (err) {}
+
+        var first = orderItems[0].product.name;
+        var orderName = orderItems.length > 1 ? first + ' 외 ' + (orderItems.length - 1) + '건' : first;
+        var base = location.href.replace(/[^\/]*$/, '');
+        var tosspayments = TossPayments(TOSS_CLIENT_KEY);
+        return tosspayments.payment({ customerKey: TossPayments.ANONYMOUS }).requestPayment({
+          method: 'CARD',
+          amount: { currency: 'KRW', value: amount },
+          orderId: orderNo,
+          orderName: orderName.slice(0, 100),
+          customerName: buyerName,
+          successUrl: base + 'payment-success.html',
+          failUrl: base + 'payment-fail.html'
+        });
+      });
+  }
 
   // 로그인 확인 → 회원 정보 불러오기 → 주문서 표시
   supabaseClient.auth.getSession().then(function (res) {

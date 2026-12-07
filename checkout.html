@@ -144,12 +144,16 @@
       <div class="order-list checkout-box my-profile">
         <h3>결제 방법</h3>
         <div class="checkout-box__body">
-          <label class="checkout-same"><input type="radio" name="payment" value="무통장입금" checked> 무통장입금</label>
-          <p class="checkout-bank" id="bankInfo"></p>
-          <div class="field">
-            <label for="depositor">입금자명 <em>*</em></label>
-            <input type="text" id="depositor" name="depositor">
-            <p class="field__msg"></p>
+          <label class="checkout-same"><input type="radio" name="payment" value="카드" checked> 카드 / 간편결제 (온라인결제)</label>
+          <label class="checkout-same"><input type="radio" name="payment" value="무통장입금"> 무통장입금</label>
+          <p class="checkout-bank" id="cardInfo">주문하기를 누르면 결제창이 열립니다.</p>
+          <div id="bankBox" hidden>
+            <p class="checkout-bank" id="bankInfo"></p>
+            <div class="field">
+              <label for="depositor">입금자명 <em>*</em></label>
+              <input type="text" id="depositor" name="depositor">
+              <p class="field__msg"></p>
+            </div>
           </div>
         </div>
       </div>
@@ -213,6 +217,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="js/supabase-config.js"></script>
+  <script src="js/toss-config.js"></script>
+  <script src="https://js.tosspayments.com/v2/standard"></script>
   <script src="js/auth.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/products.js"></script>
