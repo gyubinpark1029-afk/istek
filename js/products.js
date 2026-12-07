@@ -27,6 +27,14 @@ var BRAND_CATEGORIES = {
     { slug: 'online', name: '온라인 수질 분석제품' },
     { slug: 'lab-analyzer', name: '실험실용 분석기' },
     { slug: 'kit', name: '수질분석키트' }
+  ],
+  // egntop.com 제품소개와 같은 분류
+  evergreenTop: [
+    { slug: 'air-quality', name: '실내공기질 샘플링 장비' },
+    { slug: 'air-smell', name: '악취 샘플링 장비' },
+    { slug: 'air-gas', name: '휴대용가스 측정 장비' },
+    { slug: 'bag', name: '샘플링 백' },
+    { slug: 'toxic', name: '생태독성' }
   ]
 };
 
