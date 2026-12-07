@@ -47,19 +47,11 @@ var BRAND_CATEGORIES = {
     { slug: 'aox', name: 'AOX/TOX/EOX' },
     { slug: 'ea', name: '원소분석기 C/N/S/Cl' }
   ],
-  // miraest.co.kr 제품 분류: Puris(순수·초순수 제조장치) + ERWEKA(제약 시험기)
+  // miraest.co.kr 처럼 대분류 2개: Puris(순수·초순수 제조장치), ERWEKA(제약 시험기)
+  // 그 아래 세부 분류(순수 제조 장치, 용출시험기 …)는 상품의 subcategory 에서 자동으로 만들어짐
   miraest: [
-    { slug: 'puris-pure-ultra', name: '순수 및 초순수 제조장치' },
-    { slug: 'puris-ultra', name: '초순수 제조 장치' },
-    { slug: 'puris-pure', name: '순수 제조 장치' },
-    { slug: 'puris-production', name: '생산용 제조장치' },
-    { slug: 'erweka-dissolution', name: '용출시험기' },
-    { slug: 'erweka-auto-dissolution', name: '전자동용출시험기' },
-    { slug: 'erweka-disintegration', name: '붕해시험기' },
-    { slug: 'erweka-hardness', name: '경도측정기' },
-    { slug: 'erweka-powder', name: '과립 및 파우더 측정기' },
-    { slug: 'erweka-friability', name: '마손도 시험기' },
-    { slug: 'erweka-universal', name: '만능제조기' }
+    { slug: 'puris', name: 'Puris' },
+    { slug: 'erweka', name: 'ERWEKA' }
   ]
 };
 
