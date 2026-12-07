@@ -5,6 +5,7 @@
   var rows = document.getElementById('orderRows');
   var empty = document.getElementById('orderEmpty');
   var count = document.getElementById('orderCount');
+  var userId = null; // 로그인한 회원 (관리자 계정에서도 내 주문만 보이도록 조회에 사용)
 
   if (!supabaseClient) {
     alert('서버 연결 준비 중입니다. (js/supabase-config.js 설정 필요)');
@@ -136,8 +137,10 @@
       return;
     }
 
+    // 관리자 계정은 모든 주문을 읽을 수 있으므로 내 주문만 명시적으로 걸러냄
     var q = supabaseClient.from('orders')
       .select('order_no, status, payment_method, items, total_price, created_at')
+      .eq('auth_id', userId)
       .order('created_at', { ascending: false });
     if (from) q = q.gte('created_at', new Date(from + 'T00:00:00').toISOString());
     if (to) {
@@ -182,6 +185,7 @@
       location.replace('login.html?next=orders.html');
       return;
     }
+    userId = res.data.session.user.id;
     body.hidden = false;
     setPeriod(filter.querySelector('.order-filter__period .is-active'));
     load();

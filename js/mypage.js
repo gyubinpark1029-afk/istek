@@ -20,8 +20,9 @@
   }
 
   // 총주문(취소·반품 제외)과 최근 3개월 주문처리 현황
-  function loadOrders() {
-    return supabaseClient.from('orders').select('status, total_price, created_at')
+  function loadOrders(uid) {
+    // 관리자 계정은 모든 주문을 읽을 수 있으므로 내 주문만 명시적으로 걸러냄
+    return supabaseClient.from('orders').select('status, total_price, created_at').eq('auth_id', uid)
       .then(function (res) {
         if (res.error) return; // 주문 테이블이 아직 없으면 0 그대로 표시
         var since = new Date();
@@ -52,7 +53,7 @@
     }
     var user = session.user;
 
-    return supabaseClient.from('users').select('id, name, email, created_at').maybeSingle()
+    return supabaseClient.from('users').select('id, name, email, created_at').eq('auth_id', user.id).maybeSingle()
       .then(function (r) {
         var meta = user.user_metadata || {};
         // users 테이블에 아직 줄이 없으면 로그인 정보로 대신 표시
@@ -63,7 +64,12 @@
           created_at: user.created_at
         });
         body.hidden = false;
-        return loadOrders();
+
+        // 관리자면 관리자 페이지 링크 표시 (일반 회원은 계속 숨김. 실제 권한은 서버가 따로 검사)
+        supabaseClient.rpc('is_admin').then(function (a) {
+          if (!a.error && a.data === true) document.getElementById('adminLink').hidden = false;
+        });
+        return loadOrders(user.id);
       });
   }).catch(function (err) {
     hello.textContent = '정보를 불러오지 못했습니다. (' + err.message + ')';

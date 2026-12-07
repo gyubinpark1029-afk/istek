@@ -37,7 +37,7 @@
     }
     currentUser = session.user;
 
-    return supabaseClient.from('users').select('name, phone, zipcode, address, address_detail').maybeSingle()
+    return supabaseClient.from('users').select('name, phone, zipcode, address, address_detail').eq('auth_id', currentUser.id).maybeSingle()
       .then(function (r) {
         var meta = currentUser.user_metadata || {};
         var info = r.data || meta;

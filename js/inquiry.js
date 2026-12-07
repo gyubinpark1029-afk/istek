@@ -18,7 +18,7 @@
   // 로그인한 회원이면 이름·연락처·이메일을 미리 채워 두기 (못 불러와도 그냥 직접 입력)
   supabaseClient.auth.getSession().then(function (res) {
     if (!res.data.session) return;
-    return supabaseClient.from('users').select('name, email, phone').maybeSingle().then(function (r) {
+    return supabaseClient.from('users').select('name, email, phone').eq('auth_id', res.data.session.user.id).maybeSingle().then(function (r) {
       var u = r.data;
       if (!u) return;
       if (!form.elements.name.value) form.elements.name.value = u.name || '';

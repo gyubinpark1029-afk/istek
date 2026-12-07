@@ -300,7 +300,7 @@
   });
 
   function loadBuyer(session) {
-    return supabaseClient.from('users').select('name, email, phone, zipcode, address, address_detail').maybeSingle()
+    return supabaseClient.from('users').select('name, email, phone, zipcode, address, address_detail').eq('auth_id', session.user.id).maybeSingle()
       .then(function (r) {
         var meta = session.user.user_metadata || {};
         buyer = r.data || meta;
