@@ -48,3 +48,6 @@ $$;
 
 revoke execute on function public.mark_order_cancelled(text) from public, anon, authenticated;
 grant execute on function public.mark_order_cancelled(text) to service_role;
+
+-- 3) 취소 함수(Edge Function)가 서버 권한으로 주문의 결제 키를 읽을 수 있게 함 (사이트의 회원·손님에게는 주는 권한이 아님)
+grant select on public.orders to service_role;
