@@ -1983,6 +1983,467 @@
      "url": "files/docs/evergreentop/egntop-toxic-4.pdf"
     }
    ]
+  },
+  {
+   "id": "catalog-aj-novaa-800-f",
+   "type": "catalog",
+   "title": "Analytik Jena novAA® 800 F",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure novAA800 series (English).pdf",
+     "size": "624KB",
+     "url": "files/docs/analytik-jena/Br_novAA800_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-novaa-800-g",
+   "type": "catalog",
+   "title": "Analytik Jena novAA® 800 G",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure novAA800 series (English).pdf",
+     "size": "624KB",
+     "url": "files/docs/analytik-jena/Br_novAA800_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-novaa-800-d",
+   "type": "catalog",
+   "title": "Analytik Jena novAA® 800 D",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure novAA800 series (English).pdf",
+     "size": "624KB",
+     "url": "files/docs/analytik-jena/Br_novAA800_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-zeenit-650-p",
+   "type": "catalog",
+   "title": "Analytik Jena ZEEnit 650 P",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure ZEEnit P Series (English).pdf",
+     "size": "871KB",
+     "url": "files/docs/analytik-jena/br_ZEEnitP_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-zeenit-700-p",
+   "type": "catalog",
+   "title": "Analytik Jena ZEEnit 700 P",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure ZEEnit P Series (English).pdf",
+     "size": "871KB",
+     "url": "files/docs/analytik-jena/br_ZEEnitP_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-contraa-800-f",
+   "type": "catalog",
+   "title": "Analytik Jena contrAA® 800 F",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure contrAA 800 (Edition 04 2020.pdf",
+     "size": "500KB",
+     "url": "files/docs/analytik-jena/Br_contrAA800_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-contraa-800-g",
+   "type": "catalog",
+   "title": "Analytik Jena contrAA® 800 G",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure contrAA 800 (Edition 04 2020.pdf",
+     "size": "500KB",
+     "url": "files/docs/analytik-jena/Br_contrAA800_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-contraa-800-d",
+   "type": "catalog",
+   "title": "Analytik Jena contrAA® 800 D",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure contrAA 800 (Edition 04 2020.pdf",
+     "size": "500KB",
+     "url": "files/docs/analytik-jena/Br_contrAA800_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-solid-aa",
+   "type": "catalog",
+   "title": "Analytik Jena solid AA®",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure solid AA (English).pdf",
+     "size": "636KB",
+     "url": "files/docs/analytik-jena/br_solidAA_en.pdf"
+    },
+    {
+     "name": "Brochure solid AA (English).pdf",
+     "size": "636KB",
+     "url": "files/docs/analytik-jena/br_solidAA_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-plasmaquant-9100",
+   "type": "catalog",
+   "title": "Analytik Jena PlasmaQuant 9100",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure PlasmaQuant 9100 series (Edition 12 2020.pdf",
+     "size": "369KB",
+     "url": "files/docs/analytik-jena/12515332_Br_PQ9100series_en.pdf"
+    },
+    {
+     "name": "Technical Data PlasmaQuant 9100 Series (English).pdf",
+     "size": "309KB",
+     "url": "files/docs/analytik-jena/12515357_TechData_PlasmaQuant_PQ9100_Series_0001_en.pdf"
+    },
+    {
+     "name": "Calibration Standard Offering (EN).pdf",
+     "size": "478KB",
+     "url": "files/docs/analytik-jena/12586075_Fl_Calibration_Standard_Offering_0001_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-plasmaquant-9200",
+   "type": "catalog",
+   "title": "Analytik Jena PlasmaQuant 9200",
+   "category": "",
+   "files": [
+    {
+     "name": "12787614 Br Plasma Quant9200 en.pdf",
+     "size": "4.0MB",
+     "url": "files/docs/analytik-jena/12787614_Br_PlasmaQuant9200_en.pdf"
+    },
+    {
+     "name": "12787578 Tech Data Plasma Quant PQ9200 Series 0001 en.pdf",
+     "size": "247KB",
+     "url": "files/docs/analytik-jena/12787578_TechData_PlasmaQuant_PQ9200_Series_0001_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-plasmaquant-ms",
+   "type": "catalog",
+   "title": "Analytik Jena PlasmaQuant® MS",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure PlasmaQuant MS (English).pdf",
+     "size": "1.4MB",
+     "url": "files/docs/analytik-jena/Br_PlasmaQuantMSseries_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-plasmaquant-ms-elite",
+   "type": "catalog",
+   "title": "Analytik Jena PlasmaQuant® MS Elite",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure PlasmaQuant MS (English).pdf",
+     "size": "1.4MB",
+     "url": "files/docs/analytik-jena/Br_PlasmaQuantMSseries_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-pq-lc",
+   "type": "catalog",
+   "title": "Analytik Jena PQ LC Series",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure LC-ICP-MS (English).pdf",
+     "size": "554KB",
+     "url": "files/docs/analytik-jena/Br_PQ_LC_series_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-clinpal",
+   "type": "catalog",
+   "title": "Analytik Jena clinPAL Series",
+   "category": "",
+   "files": [
+    {
+     "name": "12746425 Br clin PAL en.pdf",
+     "size": "3.0MB",
+     "url": "files/docs/analytik-jena/12746425_Br_clinPAL_en.pdf"
+    },
+    {
+     "name": "12748217 Tech Data clin PAL en 002.pdf",
+     "size": "238KB",
+     "url": "files/docs/analytik-jena/12748217_TechData_clinPAL_en_002.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-speedwave-xpert",
+   "type": "catalog",
+   "title": "Analytik Jena speedwave XPERT",
+   "category": "",
+   "files": [
+    {
+     "name": "Br speedwave XPERT 0001 en.pdf",
+     "size": "3.9MB",
+     "url": "files/docs/analytik-jena/Br_speedwaveXPERT_0001_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-icprep",
+   "type": "catalog",
+   "title": "Analytik Jena ICprep series",
+   "category": "",
+   "files": [
+    {
+     "name": "12782413 Br ICprep en.pdf",
+     "size": "1.8MB",
+     "url": "files/docs/analytik-jena/12782413_Br_ICprep_en.pdf"
+    },
+    {
+     "name": "12779491 Tech Data ICprep 0001 en.pdf",
+     "size": "228KB",
+     "url": "files/docs/analytik-jena/12779491_TechData_ICprep_0001_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-specord-plus",
+   "type": "catalog",
+   "title": "Analytik Jena SPECORD® PLUS",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure SPECORD PLUS Family (EN).pdf",
+     "size": "469KB",
+     "url": "files/docs/analytik-jena/12560654_Br_SPECORD_PLUS_en.pdf"
+    },
+    {
+     "name": "Flyer UV Vis  All-In-One Solutions for Highly Regulated Industries  (EN).pdf",
+     "size": "376KB",
+     "url": "files/docs/analytik-jena/Flyer_UVVis_highly_regulated_indurstries_en.pdf"
+    },
+    {
+     "name": "br SPECORDaccesoires V03 en AJK.pdf",
+     "size": "1.0MB",
+     "url": "files/docs/analytik-jena/br_SPECORDaccesoires_V03_en_AJK.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-specord-plus-dissolution",
+   "type": "catalog",
+   "title": "Analytik Jena SPECORD® PLUS 용출시험용",
+   "category": "",
+   "files": [
+    {
+     "name": "specord Plus brochure en AJK.pdf",
+     "size": "1.0MB",
+     "url": "files/docs/analytik-jena/specordPlus_brochure_en_AJK.pdf"
+    },
+    {
+     "name": "br SPECORDaccesoires V03 en AJK.pdf",
+     "size": "1.0MB",
+     "url": "files/docs/analytik-jena/br_SPECORDaccesoires_V03_en_AJK.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-multi-nc-2300",
+   "type": "catalog",
+   "title": "Analytik Jena multi N/C 2300 Series",
+   "category": "",
+   "files": [
+    {
+     "name": "12560642 Br Product Guide CA en.pdf",
+     "size": "886KB",
+     "url": "files/docs/analytik-jena/12560642_Br_Product_Guide_CA_en.pdf"
+    },
+    {
+     "name": "12745012 Br multi NC x300 001 en.pdf",
+     "size": "1.4MB",
+     "url": "files/docs/analytik-jena/12745012_Br_multi_NC_x300_001_en.pdf"
+    },
+    {
+     "name": "12745016 Tech Data multi NC x300 Series 0001 fr.pdf",
+     "size": "360KB",
+     "url": "files/docs/analytik-jena/12745016_TechData_multiNC_x300_Series_0001_fr.pdf"
+    },
+    {
+     "name": "0000006559 Manual HT 1300 en.pdf",
+     "size": "28.0MB",
+     "url": "files/docs/analytik-jena/0000006559_Manual_HT_1300_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-multi-nc-3300",
+   "type": "catalog",
+   "title": "Analytik Jena multi N/C 3300 Series",
+   "category": "",
+   "files": [
+    {
+     "name": "12560642 Br Product Guide CA en.pdf",
+     "size": "886KB",
+     "url": "files/docs/analytik-jena/12560642_Br_Product_Guide_CA_en.pdf"
+    },
+    {
+     "name": "12745012 Br multi NC x300 001 en.pdf",
+     "size": "1.4MB",
+     "url": "files/docs/analytik-jena/12745012_Br_multi_NC_x300_001_en.pdf"
+    },
+    {
+     "name": "12745015 Tech Data multi NC x300 Series 0001 en.pdf",
+     "size": "251KB",
+     "url": "files/docs/analytik-jena/12745015_TechData_multiNC_x300_Series_0001_en.pdf"
+    },
+    {
+     "name": "0000006559 Manual HT 1300 en.pdf",
+     "size": "28.0MB",
+     "url": "files/docs/analytik-jena/0000006559_Manual_HT_1300_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-multi-nc-4300-uv",
+   "type": "catalog",
+   "title": "Analytik Jena multi N/C 4300 Series",
+   "category": "",
+   "files": [
+    {
+     "name": "12560642 Br Product Guide CA en.pdf",
+     "size": "886KB",
+     "url": "files/docs/analytik-jena/12560642_Br_Product_Guide_CA_en.pdf"
+    },
+    {
+     "name": "12745012 Br multi NC x300 001 en.pdf",
+     "size": "1.4MB",
+     "url": "files/docs/analytik-jena/12745012_Br_multi_NC_x300_001_en.pdf"
+    },
+    {
+     "name": "12745015 Tech Data multi NC x300 Series 0001 en.pdf",
+     "size": "251KB",
+     "url": "files/docs/analytik-jena/12745015_TechData_multiNC_x300_Series_0001_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-multi-ea-4000",
+   "type": "catalog",
+   "title": "Analytik Jena multi EA® 4000",
+   "category": "",
+   "files": [
+    {
+     "name": "brochure multi EA4000 web en updated.pdf",
+     "size": "631KB",
+     "url": "files/docs/analytik-jena/brochure_multiEA4000_web_en_updated.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-multi-ea-5100",
+   "type": "catalog",
+   "title": "Analytik Jena multi EA 5100",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure multi EA 5100 (Edition 02 2020.pdf",
+     "size": "399KB",
+     "url": "files/docs/analytik-jena/Br_multi_EA_5100_en.pdf"
+    },
+    {
+     "name": "Folder multi EA 5100 accessories en.pdf",
+     "size": "302KB",
+     "url": "files/docs/analytik-jena/Folder_multi_EA_5100_accessories_en.pdf"
+    },
+    {
+     "name": "Tech Data multi EA 5100 en.pdf",
+     "size": "261KB",
+     "url": "files/docs/analytik-jena/TechData_multi_EA_5100_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-compeact",
+   "type": "catalog",
+   "title": "Analytik Jena compEAct",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure compEAct (Edition 07 2020.pdf",
+     "size": "810KB",
+     "url": "files/docs/analytik-jena/Br_compEAct_en.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-multi-x-2500",
+   "type": "catalog",
+   "title": "Analytik Jena multi X® 2500",
+   "category": "",
+   "files": [
+    {
+     "name": "multi X2500 brochure en web updated AJK.pdf",
+     "size": "669KB",
+     "url": "files/docs/analytik-jena/multiX2500_brochure_en_web_updated_AJK.pdf"
+    }
+   ]
+  },
+  {
+   "id": "catalog-aj-aoxtox-prep",
+   "type": "catalog",
+   "title": "Analytik Jena AOX/TOX 시료전처리",
+   "category": "",
+   "files": [
+    {
+     "name": "Brochure multi X 2500 (English).pdf",
+     "size": "665KB",
+     "url": "files/docs/analytik-jena/br_multiX2500_e_12-08-11_low.pdf"
+    },
+    {
+     "name": "Flyer multi X 2500 APU 28 (English).pdf",
+     "size": "1.8MB",
+     "url": "files/docs/analytik-jena/fl_multiX2500_APU28_e_11-12-08.pdf"
+    },
+    {
+     "name": "fl APU sim en.pdf",
+     "size": "1.1MB",
+     "url": "files/docs/analytik-jena/fl_APU_sim_en.pdf"
+    },
+    {
+     "name": "Flyer AOX Sample Preparation en.pdf",
+     "size": "282KB",
+     "url": "files/docs/analytik-jena/Fl_AOX_sample_prep_en.pdf"
+    }
+   ]
   }
  ],
  "products": {
@@ -2326,6 +2787,87 @@
   ],
   "egntop-toxic-4": [
    "catalog-egntop-toxic-4"
+  ],
+  "aj-novaa-800-f": [
+   "catalog-aj-novaa-800-f"
+  ],
+  "aj-novaa-800-g": [
+   "catalog-aj-novaa-800-g"
+  ],
+  "aj-novaa-800-d": [
+   "catalog-aj-novaa-800-d"
+  ],
+  "aj-zeenit-650-p": [
+   "catalog-aj-zeenit-650-p"
+  ],
+  "aj-zeenit-700-p": [
+   "catalog-aj-zeenit-700-p"
+  ],
+  "aj-contraa-800-f": [
+   "catalog-aj-contraa-800-f"
+  ],
+  "aj-contraa-800-g": [
+   "catalog-aj-contraa-800-g"
+  ],
+  "aj-contraa-800-d": [
+   "catalog-aj-contraa-800-d"
+  ],
+  "aj-solid-aa": [
+   "catalog-aj-solid-aa"
+  ],
+  "aj-plasmaquant-9100": [
+   "catalog-aj-plasmaquant-9100"
+  ],
+  "aj-plasmaquant-9200": [
+   "catalog-aj-plasmaquant-9200"
+  ],
+  "aj-plasmaquant-ms": [
+   "catalog-aj-plasmaquant-ms"
+  ],
+  "aj-plasmaquant-ms-elite": [
+   "catalog-aj-plasmaquant-ms-elite"
+  ],
+  "aj-pq-lc": [
+   "catalog-aj-pq-lc"
+  ],
+  "aj-clinpal": [
+   "catalog-aj-clinpal"
+  ],
+  "aj-speedwave-xpert": [
+   "catalog-aj-speedwave-xpert"
+  ],
+  "aj-icprep": [
+   "catalog-aj-icprep"
+  ],
+  "aj-specord-plus": [
+   "catalog-aj-specord-plus"
+  ],
+  "aj-specord-plus-dissolution": [
+   "catalog-aj-specord-plus-dissolution"
+  ],
+  "aj-multi-nc-2300": [
+   "catalog-aj-multi-nc-2300"
+  ],
+  "aj-multi-nc-3300": [
+   "catalog-aj-multi-nc-3300"
+  ],
+  "aj-multi-nc-4300-uv": [
+   "catalog-aj-multi-nc-4300-uv"
+  ],
+  "aj-multi-ea-4000": [
+   "catalog-aj-multi-ea-4000"
+  ],
+  "aj-multi-ea-5100": [
+   "catalog-aj-multi-ea-5100"
+  ],
+  "aj-compeact": [
+   "catalog-aj-compeact"
+  ],
+  "aj-multi-x-2500": [
+   "catalog-aj-multi-x-2500"
+  ],
+  "aj-aoxtox-prep": [
+   "catalog-aj-aoxtox-prep"
   ]
  }
 }

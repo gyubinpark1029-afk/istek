@@ -35,6 +35,17 @@ var BRAND_CATEGORIES = {
     { slug: 'air-gas', name: '휴대용가스 측정 장비' },
     { slug: 'bag', name: '샘플링 백' },
     { slug: 'toxic', name: '생태독성' }
+  ],
+  // analytik-jena.kr 분석기기 제품과 같은 분류
+  'analytik-jena': [
+    { slug: 'aas', name: '원자흡수분광광도기' },
+    { slug: 'icp-oes', name: '고분해능 ICP 방출분광분석기' },
+    { slug: 'icp-ms', name: '초고감도 ICP 질량분석기' },
+    { slug: 'prep', name: '마이크로웨이브 시료전처리' },
+    { slug: 'uvvis', name: 'UV/VIS 분광광도기' },
+    { slug: 'toc', name: 'TOC/TNb' },
+    { slug: 'aox', name: 'AOX/TOX/EOX' },
+    { slug: 'ea', name: '원소분석기 C/N/S/Cl' }
   ]
 };
 
