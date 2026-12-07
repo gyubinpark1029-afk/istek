@@ -152,30 +152,6 @@ create policy "판매 중인 상품만 조회"
   to anon, authenticated
   using (is_active);
 
--- 처음 한 번: 기존 js/products.js 에 있던 임시 상품 20개 넣기 (이미 있는 번호는 건너뜀 → 대시보드에서 고친 내용이 덮어써지지 않음)
-insert into public.products (id, brand, name, price, sort_order) values
-  ('istek-1', 'istek', '[임시] istek 제품 1', 448000, 10),
-  ('istek-2', 'istek', '[임시] istek 제품 2', 448000, 20),
-  ('istek-3', 'istek', '[임시] istek 제품 3', 448000, 30),
-  ('istek-4', 'istek', '[임시] istek 제품 4', 448000, 40),
-  ('HUMAS-1', 'HUMAS', '[임시] HUMAS 제품 1', 448000, 50),
-  ('HUMAS-2', 'HUMAS', '[임시] HUMAS 제품 2', 448000, 60),
-  ('HUMAS-3', 'HUMAS', '[임시] HUMAS 제품 3', 448000, 70),
-  ('HUMAS-4', 'HUMAS', '[임시] HUMAS 제품 4', 448000, 80),
-  ('evergreenTop-1', 'evergreenTop', '[임시] evergreenTop 제품 1', 448000, 90),
-  ('evergreenTop-2', 'evergreenTop', '[임시] evergreenTop 제품 2', 448000, 100),
-  ('evergreenTop-3', 'evergreenTop', '[임시] evergreenTop 제품 3', 448000, 110),
-  ('evergreenTop-4', 'evergreenTop', '[임시] evergreenTop 제품 4', 448000, 120),
-  ('analytik-jena-1', 'analytik-jena', '[임시] analytik-jena 제품 1', 448000, 130),
-  ('analytik-jena-2', 'analytik-jena', '[임시] analytik-jena 제품 2', 448000, 140),
-  ('analytik-jena-3', 'analytik-jena', '[임시] analytik-jena 제품 3', 448000, 150),
-  ('analytik-jena-4', 'analytik-jena', '[임시] analytik-jena 제품 4', 448000, 160),
-  ('miraest-1', 'miraest', '[임시] miraest 제품 1', 448000, 170),
-  ('miraest-2', 'miraest', '[임시] miraest 제품 2', 448000, 180),
-  ('miraest-3', 'miraest', '[임시] miraest 제품 3', 448000, 190),
-  ('miraest-4', 'miraest', '[임시] miraest 제품 4', 448000, 200)
-on conflict (id) do nothing;
-
 -- 주문 만들기: 사이트는 이 함수로만 주문을 넣을 수 있음 (orders 테이블에 직접 쓰기 권한은 없음)
 -- 사이트는 상품 번호와 수량만 보내고, 상품명·가격·사진은 여기서 products 테이블을 직접 조회함
 -- 주문번호 생성, 총 결제금액 계산, 상태('입금전')도 서버에서 정하므로 사이트에서 바꿀 수 없음
