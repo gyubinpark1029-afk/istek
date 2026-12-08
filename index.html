@@ -114,15 +114,96 @@
     <a href="products.html" class="more-box" id="recommendMore">더보기</a>
   </section>
 
-  <!-- After Service -->
-  <section class="section service" id="service">
+  <!-- After Service: 온라인 문의 작성 + 오시는 길 (문의 접수는 js/inquiry.js, inquiry.html 과 같은 칸 이름) -->
+  <section class="section service inquiry" id="service">
     <h2 class="title">After Service<span>,</span></h2>
     <p class="service__desc">도움이 필요하세요? 언제나 최선을 다하겠습니다.</p>
-    <ul class="service-list">
-      <li><a href="tel:0515814303"><strong>전화 견적문의</strong><span>(051) 581-4303</span></a></li>
-      <li><a href="inquiry.html"><strong>온라인 문의</strong><span>온라인견적 &amp; 문의</span></a></li>
-      <li><a href="about.html#location"><strong>사업장 오시는길</strong></a></li>
-    </ul>
+
+    <div class="service-grid">
+      <div>
+        <form id="inquiryForm" class="order-list my-profile service-box" novalidate>
+          <h3>온라인 문의</h3>
+          <div class="service-box__body">
+          <div class="inq-product" id="inqProduct" hidden></div>
+          <div class="service-form">
+          <div class="field service-form__wide">
+            <label for="inqType">문의 유형 <em>*</em></label>
+            <select id="inqType" name="type">
+              <option value="">선택해 주세요</option>
+              <option>견적 문의</option>
+              <option>제품 문의</option>
+              <option>A/S 문의</option>
+              <option>기타 문의</option>
+            </select>
+            <p class="field__msg"></p>
+          </div>
+          <div class="field">
+            <label for="inqName">이름 <em>*</em></label>
+            <input type="text" id="inqName" name="name" autocomplete="name" maxlength="50">
+            <p class="field__msg"></p>
+          </div>
+          <div class="field">
+            <label for="inqCompany">회사 · 기관명</label>
+            <input type="text" id="inqCompany" name="company" autocomplete="organization" maxlength="100" placeholder="선택 입력">
+            <p class="field__msg"></p>
+          </div>
+          <div class="field">
+            <label for="inqPhone">연락처 <em>*</em></label>
+            <input type="tel" id="inqPhone" name="phone" autocomplete="tel" maxlength="20" placeholder="010-0000-0000">
+            <p class="field__msg"></p>
+          </div>
+          <div class="field">
+            <label for="inqEmail">이메일 <em>*</em></label>
+            <input type="email" id="inqEmail" name="email" autocomplete="email" maxlength="100">
+            <p class="field__msg"></p>
+          </div>
+          <div class="field service-form__wide">
+            <label for="inqTitle">제목 <em>*</em></label>
+            <input type="text" id="inqTitle" name="title" maxlength="100">
+            <p class="field__msg"></p>
+          </div>
+          <div class="field service-form__wide">
+            <label for="inqContent">문의 내용 <em>*</em></label>
+            <textarea id="inqContent" name="content" rows="6" maxlength="3000" placeholder="제품명, 수량, 사용 목적 등을 함께 적어 주시면 더 빠르게 답변드릴 수 있습니다."></textarea>
+            <p class="field__msg"></p>
+          </div>
+          </div>
+
+          <!-- 스팸 방지용: 사람 눈에는 안 보이는 칸 (여기에 값이 있으면 봇으로 판단) -->
+          <div class="inquiry__hp" aria-hidden="true">
+            <label for="inqWebsite">웹사이트</label>
+            <input type="text" id="inqWebsite" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="checkout-agree"><input type="checkbox" id="inqAgree"> 개인정보 수집 및 이용에 동의합니다. <em>(필수)</em> <a href="privacy.html" target="_blank" rel="noopener" class="inquiry__link">내용 보기</a></label>
+          <p class="order-notice">· 수집 항목: 이름, 회사·기관명, 연락처, 이메일, 문의 내용 / 이용 목적: 문의 응대 / 보유 기간: 3년</p>
+          <p class="field__msg join-form__error" id="inqMsg" role="alert"></p>
+          <div class="cart-total__buttons">
+            <button type="submit" class="join-form__submit" id="inqSubmit">문의 접수</button>
+          </div>
+          </div>
+        </form>
+
+        <div class="order-list checkout-done service-box" id="inqDone" hidden>
+          <p class="checkout-done__title">문의가 접수되었습니다.</p>
+          <p>확인 후 남겨 주신 연락처로 답변드리겠습니다.</p>
+          <p class="order-notice">· 급한 문의는 전화 (051) 581-4303 으로 연락해 주세요.</p>
+        </div>
+      </div>
+
+      <div class="order-list service-box service-map">
+        <h3>오시는 길</h3>
+      <iframe title="이스텍 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C+%EA%B8%88%EC%A0%95%EA%B5%AC+%EC%A0%95%EB%A3%A1%EB%A1%9C+57&amp;hl=ko&amp;z=16&amp;output=embed"></iframe>
+        <div class="service-map__foot">
+          <p>46217 부산광역시 금정구 정룡로 57, 4층</p>
+          <div class="service-map__links">
+            <a class="my-logout" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B8%88%EC%A0%95%EA%B5%AC%20%EC%A0%95%EB%A3%A1%EB%A1%9C%2057" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+            <a class="my-logout" href="https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B8%88%EC%A0%95%EA%B5%AC%20%EC%A0%95%EB%A3%A1%EB%A1%9C%2057" target="_blank" rel="noopener">카카오맵에서 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 푸터 -->
@@ -155,6 +236,7 @@
   <script src="js/cart.js"></script>
   <script src="js/products.js"></script>
   <script src="js/product-card.js"></script>
+  <script src="js/inquiry.js"></script>
   <script src="js/search.js"></script>
   <script src="js/script.js"></script>
 </body>

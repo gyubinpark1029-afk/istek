@@ -1,3 +1,4 @@
+// 온라인 문의 접수: inquiry.html 과 메인 화면(index.html After Service)에서 사용
 (function () {
   var form = document.getElementById('inquiryForm');
   var doneBox = document.getElementById('inqDone');
@@ -154,7 +155,7 @@
       if (res.error) throw res.error;
       form.hidden = true;
       doneBox.hidden = false;
-      window.scrollTo(0, 0);
+      doneBox.scrollIntoView({ block: 'center' }); // 메인 화면에서도 접수 완료 안내가 보이게
     }).catch(function () {
       submitBtn.disabled = false;
       submitBtn.textContent = '문의 접수';
