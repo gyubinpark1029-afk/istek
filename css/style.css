@@ -62,7 +62,31 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---------- 히어로 ---------- */
-.hero { height: 845px; background: #1d3a8c url(../images/hero.svg) 70% center / cover no-repeat; }
+.hero { position: relative; display: flex; align-items: center; height: 845px; overflow: hidden; background: #1d3a8c url(../images/hero.svg) 70% center / cover no-repeat; }
+.hero__text { position: relative; width: 100%; max-width: calc(var(--content) + var(--gutter) * 2); box-sizing: border-box; margin: 0 auto; padding: 0 var(--gutter) 120px; color: #fff; }
+.hero__eyebrow { font-size: 20px; font-weight: 500; color: #b9ccff; }
+.hero__title { margin-top: 18px; font-size: 64px; font-weight: 700; line-height: 1.28; word-break: keep-all; }
+.hero__desc { margin-top: 22px; font-size: 20px; font-weight: 300; line-height: 1.7; word-break: keep-all; }
+.hero__desc br { display: none; }
+.hero__buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.hero__btn { display: flex; align-items: center; justify-content: center; min-width: 180px; height: 54px; padding: 0 24px; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, .7); border-radius: 8px; color: #fff; font-size: 17px; font-weight: 700; transition: background .2s, color .2s; }
+.hero__btn:hover { background: rgba(255, 255, 255, .16); }
+.hero__btn--main { border-color: #fff; background: #fff; color: #1d3a8c; }
+.hero__btn--main:hover { background: #dde7ff; }
+/* 흐르는 파형: 그림 한 장 너비(--tile)만큼 움직이고 처음으로 돌아가면 이어져 보임 */
+.hero__wave { --tile: 1920px; position: absolute; bottom: 0; left: 0; width: calc(100% + var(--tile)); height: 300px; background: repeat-x left bottom / var(--tile) 100%; pointer-events: none; }
+.hero__wave--back { background-image: url(../images/hero-wave-back.svg); }
+.hero__wave--front { background-image: url(../images/hero-wave-front.svg); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__wave--back { animation: hero-wave 70s linear infinite; }
+  .hero__wave--front { animation: hero-wave 40s linear infinite; }
+  .hero__text > * { animation: hero-in .8s ease both; }
+  .hero__text > :nth-child(2) { animation-delay: .15s; }
+  .hero__text > :nth-child(3) { animation-delay: .3s; }
+  .hero__text > :nth-child(4) { animation-delay: .45s; }
+}
+@keyframes hero-wave { to { transform: translateX(calc(var(--tile) * -1)); } }
+@keyframes hero-in { from { opacity: 0; transform: translateY(28px); } }
 
 /* ---------- 공통 섹션 ---------- */
 .section { max-width: var(--wrap); margin: 0 auto; padding: 100px 0 0; text-align: center; }
@@ -423,7 +447,9 @@ a.join-form__submit { display: flex; align-items: center; justify-content: cente
 
 @media (max-width: 1024px) {
   .title { font-size: 48px; }
-  .hero { height: 480px; }
+  .hero { height: 600px; }
+  .hero__title { font-size: 48px; }
+  .hero__wave { --tile: 1280px; height: 200px; }
 
   /* Partnership: 줄바꿈되며 가운데 정렬 */
   .partner-list { flex-wrap: wrap; justify-content: center; gap: 32px 24px; margin-top: 60px; }
@@ -468,7 +494,15 @@ a.join-form__submit { display: flex; align-items: center; justify-content: cente
   .section.partnership, .section.recommend, .section.service, .section.profile-page, .section.mypage { padding-left: 20px; padding-right: 20px; }
   .partnership { padding-top: 80px; }
   .title { font-size: 32px; }
-  .hero { height: 260px; }
+  .hero { height: 480px; }
+  .hero__text { padding: 0 20px 70px; }
+  .hero__eyebrow { font-size: 15px; }
+  .hero__title { margin-top: 12px; font-size: 34px; }
+  .hero__desc { margin-top: 14px; font-size: 15px; }
+  .hero__desc br { display: inline; }
+  .hero__buttons { gap: 8px; margin-top: 26px; }
+  .hero__btn { flex: 1; min-width: 0; height: 48px; padding: 0 10px; font-size: 15px; }
+  .hero__wave { --tile: 780px; height: 120px; }
 
   /* Partnership: 3열 */
   .partner-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 16px; margin-top: 36px; }
