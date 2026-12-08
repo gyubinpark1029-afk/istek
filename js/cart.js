@@ -108,10 +108,47 @@ var Cart = (function () {
 
   updateBadge();
 
+  // 담은 뒤 화면 아래에 잠깐 뜨는 알림 + 장바구니 숫자 톡 튀기
+  var toastBox = null;
+  var toastTimer = null;
+  function toast() {
+    if (!toastBox) {
+      toastBox = document.createElement('div');
+      toastBox.className = 'toast';
+      toastBox.setAttribute('role', 'status');
+      document.body.appendChild(toastBox);
+      // 마우스를 올리거나 키보드로 들어온 동안에는 사라지지 않게
+      ['mouseenter', 'focusin'].forEach(function (t) { toastBox.addEventListener(t, function () { clearTimeout(toastTimer); }); });
+      ['mouseleave', 'focusout'].forEach(function (t) { toastBox.addEventListener(t, hideLater); });
+    }
+    toastBox.textContent = '';
+    var text = document.createElement('span');
+    text.textContent = '장바구니에 담았습니다.';
+    var link = document.createElement('a');
+    link.href = 'cart.html';
+    link.textContent = '바로가기';
+    toastBox.appendChild(text);
+    toastBox.appendChild(link);
+    void toastBox.offsetWidth; // 처음 만들 때도 나타나는 움직임이 보이게
+    toastBox.classList.add('is-show');
+    hideLater();
+
+    var badge = document.querySelector('.header__right .cart-badge');
+    if (badge) {
+      badge.classList.remove('is-bump');
+      void badge.offsetWidth; // 연달아 담아도 다시 튀게
+      badge.classList.add('is-bump');
+    }
+  }
+  function hideLater() {
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastBox.classList.remove('is-show'); }, 4000);
+  }
+
   // 다른 탭에서 장바구니를 바꾸면 여기 표시도 갱신
   window.addEventListener('storage', function (e) {
     if (e.key === KEY) updateBadge();
   });
 
-  return { get: get, add: add, setQty: setQty, remove: remove, keyOf: keyOf };
+  return { get: get, add: add, setQty: setQty, remove: remove, keyOf: keyOf, toast: toast };
 })();

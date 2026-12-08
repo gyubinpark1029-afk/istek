@@ -113,3 +113,21 @@
     productsMessage(productList, '상품을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요. (' + err.message + ')');
   });
 })();
+
+(function () {
+  // 메인: 아래 섹션이 화면에 들어올 때 부드럽게 나타남 (움직임 줄이기 설정이면 그대로 보임)
+  if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sections = document.querySelectorAll('.section.partnership, .section.recommend, .section.service');
+  if (!sections.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  sections.forEach(function (section) {
+    section.classList.add('reveal');
+    observer.observe(section);
+  });
+})();

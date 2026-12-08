@@ -1013,3 +1013,39 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
 .my-admin { margin-top: 16px; text-align: right; font-size: 14px; }
 .my-admin a { padding: 8px 14px; border: 1px solid var(--blue); color: var(--blue); }
 .my-admin a:hover { background: var(--blue); color: #fff; }
+
+/* ---------- 움직임 효과 ---------- */
+.partner-list a { display: block; }
+.partner-list a:hover p { color: var(--blue); }
+
+/* 장바구니 알림 */
+.toast { position: fixed; left: 50%; bottom: 28px; z-index: 60; display: flex; align-items: center; gap: 18px; width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; padding: 14px 22px; border-radius: 10px; background: #1d2433; color: #fff; font-size: 15px; box-shadow: 0 10px 30px rgba(10, 28, 77, .25); transform: translateX(-50%); opacity: 0; visibility: hidden; }
+.toast.is-show { opacity: 1; visibility: visible; }
+.toast a { flex: none; color: #9db8ff; font-weight: 700; text-decoration: underline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  .partner-list .circle { transition: transform .3s ease, box-shadow .3s ease; }
+  .partner-list p { transition: color .2s; }
+
+  .toast { transform: translate(-50%, 16px); transition: opacity .25s, visibility .25s, transform .25s; }
+  .toast.is-show { transform: translate(-50%, 0); }
+  .cart-badge.is-bump { animation: badge-bump .5s ease; }
+
+  .product-list > li, .plist-grid > li { transition: transform .25s ease; }
+  .product__img { transition: transform .25s ease, box-shadow .25s ease; }
+}
+@keyframes badge-bump {
+  35% { transform: scale(1.7); }
+  65% { transform: scale(.9); }
+}
+
+/* 마우스가 있는 화면에서만 (휴대폰은 눌렀을 때 효과가 남지 않게) */
+@media (hover: hover) {
+  .partner-list a:hover .circle { transform: translateY(-8px); box-shadow: 0 16px 32px rgba(10, 28, 77, .16); }
+  .product-list > li:hover, .plist-grid > li:hover { transform: translateY(-4px); }
+  .product-list > li:hover .product__img, .plist-grid > li:hover .product__img { transform: scale(1.04); box-shadow: 0 12px 28px rgba(10, 28, 77, .14); }
+}
+

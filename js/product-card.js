@@ -57,7 +57,7 @@ function productCard(p) {
       addBtn.textContent = '장바구니 담기';
       addBtn.addEventListener('click', function () {
         Cart.add(p.id, 1);
-        if (confirm('장바구니에 담았습니다.\n장바구니로 이동할까요?')) location.href = 'cart.html';
+        Cart.toast();
       });
     }
   }
