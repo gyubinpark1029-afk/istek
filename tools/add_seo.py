@@ -9,7 +9,7 @@ SITE_DESC = ('이스텍(istek) 온라인 쇼핑몰. pH·DO·전도도·이온 �
 # 파일: (설명, 검색 노출 여부, canonical 사용 여부)
 PAGES = {
     'index.html':     (SITE_DESC, True, True),
-    'about.html':     ('이스텍 회사소개와 오시는 길. 부산광역시 금정구 정룡로 57, 4층 · 전화 051-581-4303 · 취급 브랜드 istek, HUMAS, miraest, evergreenTop, analytik-jena.', True, True),
+    'about.html':     ('이스텍 회사소개와 오시는 길. 부산광역시 금정구 청룡로 57, 4층 · 전화 051-581-4303 · 취급 브랜드 istek, HUMAS, miraest, evergreenTop, analytik-jena.', True, True),
     'products.html':  ('이스텍 상품 목록. 휴대용·실험실용 측정기, 현장설치용 컨트롤러, 다항목 측정기, 전극, 액세서리, HUMAS 수질 분석기기를 종류별로 찾아보세요.', True, False),
     'product.html':   (SITE_DESC, True, False),
     'downloads.html': ('이스텍 자료실. 측정기·전극·수질 분석기기의 카탈로그, 사용설명서(매뉴얼), MSDS PDF를 내려받을 수 있습니다.', True, True),
@@ -26,7 +26,7 @@ def esc(s):
 ORG = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"이스텍","alternateName":"istek",
 "url":"%s","logo":"%simages/istek.png","telephone":"+82-51-581-4303","faxNumber":"+82-51-515-7869",
-"address":{"@type":"PostalAddress","postalCode":"46217","addressRegion":"부산광역시","addressLocality":"금정구","streetAddress":"정룡로 57, 4층","addressCountry":"KR"}}
+"address":{"@type":"PostalAddress","postalCode":"46217","addressRegion":"부산광역시","addressLocality":"금정구","streetAddress":"청룡로 57, 4층","addressCountry":"KR"}}
 </script>''' % (BASE, BASE)
 
 def block(fname, title, desc, index, canonical):
