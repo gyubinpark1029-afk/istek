@@ -34,13 +34,13 @@ function productCard(p) {
   }
 
   // 판매중: 장바구니 담기 (필수 구성 선택이 있으면 상세 페이지에서 고르도록 "옵션 선택")
-  // 가격문의: 견적 문의 페이지로 / 품절: 누를 수 없음
+  // 가격문의: 상품 상세 페이지로 (견적 문의 버튼은 상세 페이지에 있음) / 품절: 누를 수 없음
   var addBtn;
   if (p.status === '가격문의') {
     addBtn = document.createElement('a');
     addBtn.className = 'product__cart';
-    addBtn.href = 'inquiry.html?product=' + encodeURIComponent(p.id);
-    addBtn.textContent = '견적 문의';
+    addBtn.href = link.href;
+    addBtn.textContent = '제품 상세보기';
   } else if (p.status === '판매중' && requiredIndexes(p).length) {
     addBtn = document.createElement('a');
     addBtn.className = 'product__cart';
