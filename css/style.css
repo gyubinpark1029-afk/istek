@@ -911,6 +911,7 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
 .inquiry .field select:focus, .inquiry .field textarea:focus { outline: none; border-color: var(--blue); }
 .inquiry .field select.is-error, .inquiry .field textarea.is-error { border-color: #e03131; }
 .inquiry__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.inquiry__agree-sub { white-space: nowrap; }
 .inquiry__link { margin-left: 6px; font-size: 13px; color: #888; text-decoration: underline; }
 .inquiry .cart-total__buttons button { width: 100%; max-width: 320px; }
 .inquiry .checkout-done p + p { margin-top: 10px; }
@@ -930,6 +931,10 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
   .inquiry .field select, .inquiry .field textarea { font-size: 16px; }
   .inquiry .field textarea { min-height: 160px; }
   .inquiry .cart-total__buttons button { max-width: none; }
+  /* 개인정보 동의: (필수)·내용 보기는 아랫줄 (체크상자 너비만큼 들여쓰기) */
+  .inquiry__agree { flex-wrap: wrap; row-gap: 6px; }
+  .inquiry__agree > span:first-of-type { flex: 1; min-width: 0; word-break: keep-all; }
+  .inquiry__agree-sub { flex-basis: 100%; padding-left: 26px; }
 }
 
 /* ---------- 회사소개 / 오시는 길 ---------- */
