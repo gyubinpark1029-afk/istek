@@ -55,12 +55,16 @@ Deno.serve(async (req) => {
     return new Response('Bad Request', { status: 400 });
   }
   if (payload.type !== 'UPDATE' || !payload.record || !payload.old_record) {
-    return new Response('ignored', { status: 200 });
+    return new Response(`ignored type=${payload.type}`, { status: 200 });
   }
 
   const o = payload.record;
   const kind = kindOf(o, payload.old_record);
-  if (!kind) return new Response('ignored', { status: 200 });
+  // 건너뛴 이유는 응답에 남김 (net._http_response 에서 확인). 개인정보는 넣지 않음
+  if (!kind) {
+    const old = payload.old_record;
+    return new Response(`ignored ${old.status}>${o.status} ${o.order_no} 번호변경=${old.order_no !== o.order_no}`, { status: 200 });
+  }
 
   const cell = 'padding:8px 12px;border:1px solid #ddd';
   const row = (label: string, value: unknown) =>
