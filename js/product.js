@@ -79,6 +79,10 @@
     var meta = document.getElementById('pdMeta');
     var rows = [['브랜드', p.brand]];
     if (p.category) rows.push(['분류', p.category + (p.subcategory ? ' > ' + p.subcategory : '')]);
+    // 바로 살 수 있는 상품에만 배송비 안내 (금액은 cart.js)
+    if (isBuyable(p)) {
+      rows.push(['배송비', won(SHIPPING_FEE) + ' (' + (FREE_SHIPPING_MIN / 10000) + '만 원 이상 무료) · 제주·도서지역 ' + won(ISLAND_FEE) + ' 추가']);
+    }
     rows.concat(p.specs || []).forEach(function (row) {
       var div = el('div');
       div.appendChild(el('dt', null, row[0]));
