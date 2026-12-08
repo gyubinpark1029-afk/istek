@@ -819,6 +819,7 @@ a.cart-item__name:hover { color: var(--blue); text-decoration: underline; }
 /* ---------- 전체 상품 목록 ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .plist-page .my-title { font-weight: 700; }
+.plist-brands .chip { height: 40px; padding: 0 22px; border-radius: 20px; font-size: 15px; font-weight: 700; }
 .plist-cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-top: 40px; }
 .plist-cats .tag { font-size: 18px; }
 /* 세부 종류: 둥근 버튼 */
@@ -897,6 +898,7 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
 
 @media (max-width: 768px) {
   .more-box { width: 130px; height: 40px; margin-top: 28px; font-size: 14px; }
+  .plist-brands .chip { height: 34px; padding: 0 14px; font-size: 13px; }
   .plist-cats { gap: 6px 18px; margin-top: 24px; }
   .plist-cats .tag { font-size: 15px; }
   .plist-subs { gap: 6px; margin-top: 16px; }

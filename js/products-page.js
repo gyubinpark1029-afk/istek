@@ -10,6 +10,7 @@
   var PER_PAGE = 12;   // 한 페이지에 보이는 상품 수
   var PAGE_GROUP = 10; // 페이지 번호를 한 번에 몇 개까지 보여 줄지
   var params = new URLSearchParams(location.search);
+  var brandBox = document.getElementById('plistBrands');
   var catBox = document.getElementById('plistCats');
   var subBox = document.getElementById('plistSubs');
   var sub2Box = document.getElementById('plistSubs2');
@@ -27,6 +28,10 @@
     PRODUCTS.forEach(function (p) {
       if (brands.indexOf(p.brand) === -1) brands.push(p.brand);
     });
+    // 브랜드 버튼 순서는 메뉴와 같게 (목록에 없는 새 브랜드는 뒤에)
+    var ORDER = ['istek', 'HUMAS', 'miraest', 'evergreenTop', 'analytik-jena'];
+    var rank = function (b) { var i = ORDER.indexOf(b); return i === -1 ? ORDER.length : i; };
+    brands.sort(function (a, b) { return rank(a) - rank(b); });
 
     var brand = params.get('brand');
     if (brands.indexOf(brand) === -1) brand = ''; // 없는 브랜드면 전체
@@ -101,6 +106,17 @@
       return li;
     }
 
+    // 브랜드를 바꾸면 제품 종류 탭도 그 브랜드 것으로 바뀌므로 고른 종류는 처음부터
+    function renderBrands() {
+      brandBox.textContent = '';
+      [''].concat(brands).forEach(function (b) {
+        brandBox.appendChild(button('chip', b || '전체 브랜드', brand === b, function () {
+          brand = b; cats = categoriesFor(brand);
+          cat = null; sub = ''; sub2 = ''; page = 1; updateUrl(); render();
+        }));
+      });
+    }
+
     function renderCats() {
       catBox.textContent = '';
       catBox.appendChild(button('tag', '전체', !cat, function () {
@@ -150,6 +166,7 @@
     }
 
     function render() {
+      renderBrands();
       renderCats();
       var title = query ? '"' + query + '" 검색 결과'
         : cat ? [cat.name, sub, sub2].filter(Boolean).join(' · ')
