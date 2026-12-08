@@ -77,7 +77,8 @@
       card.appendChild(list);
 
       var foot = el('div', 'order-card__foot');
-      foot.appendChild(document.createTextNode('총 결제금액 '));
+      var fee = orderShipping(o);
+      foot.appendChild(document.createTextNode((fee ? '배송비 ' + won(fee) + ' 포함 · ' : '') + '총 결제금액 '));
       foot.appendChild(el('b', null, won(o.total_price)));
       card.appendChild(foot);
 

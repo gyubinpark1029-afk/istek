@@ -79,11 +79,14 @@ Deno.serve(async (req) => {
     `<td style="${cell};text-align:right;white-space:nowrap">${won(Number(it.price) * Number(it.qty))}</td></tr>`
   ).join('');
 
+  // 배송비 = 총 결제금액 - 상품 금액 합
+  const shipping = Number(o.total_price) - items.reduce((s, it) => s + Number(it.price) * Number(it.qty), 0);
+
   const html =
     `<div style="font-family:sans-serif;font-size:14px;line-height:1.6;color:#222">` +
     `<p><strong>${kind.label}</strong><br>${kind.guide}</p>` +
     `<table style="border-collapse:collapse;width:100%;max-width:640px">` +
-    row('주문번호', o.order_no) + row('결제 방법', o.payment_method) + row('결제 금액', won(o.total_price)) +
+    row('주문번호', o.order_no) + row('결제 방법', o.payment_method) + row('결제 금액', won(o.total_price)) + row('배송비 (포함)', won(shipping)) +
     row('입금자명', o.depositor) + row('받는 분', o.receiver_name) + row('연락처', o.receiver_phone) +
     row('주소', [o.zipcode ? `(${o.zipcode})` : '', o.address, o.address_detail].filter(Boolean).join(' ')) +
     row('배송 메모', o.memo) +

@@ -2,6 +2,36 @@
 // 저장 형태: [{ id: 'istek-1', qty: 2 }, { id: 'istek-p10', qty: 1, opts: ['238-180(유리바디)'] }, ...]
 // 상품 정보는 products.js 의 상품 목록에서 id로 찾음. opts = 고른 구성 (products.js 의 optionText 참고)
 // 같은 상품이라도 구성이 다르면 다른 줄. 줄마다 key 로 구분 (구성이 없으면 key = 상품 id)
+// 배송비: 상품 금액이 FREE_SHIPPING_MIN 미만이면 SHIPPING_FEE
+// 실제 결제금액은 서버가 계산함 → 바꿀 때는 db/2026-12-08_shipping_fee.sql 도 같이 고쳐 다시 실행
+var FREE_SHIPPING_MIN = 100000;
+var SHIPPING_FEE = 4000;
+var ISLAND_FEE = 5000; // 제주·도서지역 추가 (무료배송 주문에도 붙음)
+// 제주·도서지역 우편번호 범위 (imweb "제주도 및 도서산간 지역 기준표")
+var ISLAND_ZIPS = [
+  [15654, 15654], [23008, 23010], [23100, 23116], [23124, 23136], [32133, 32133], [33411, 33411],
+  [40200, 40240], [52570, 52571], [53031, 53033], [53088, 53104], [54000, 54000], [56347, 56349],
+  [57068, 57069], [58760, 58761], [58800, 58804], [58809, 58810], [58816, 58818], [58826, 58826],
+  [58832, 58832], [58839, 58841], [58843, 58866], [58953, 58958], [59102, 59103], [59127, 59127],
+  [59137, 59145], [59149, 59170], [59421, 59421], [59531, 59531], [59551, 59551], [59563, 59563],
+  [59568, 59568], [59650, 59650], [59766, 59766], [59781, 59790], [63000, 63644]
+];
+function isIsland(zipcode) {
+  if (!/^\d{5}$/.test(zipcode || '')) return false;
+  var z = Number(zipcode);
+  return ISLAND_ZIPS.some(function (r) { return z >= r[0] && z <= r[1]; });
+}
+// zipcode 를 모를 때(장바구니)는 기본 배송비만
+function shippingFee(sum, zipcode) {
+  if (sum <= 0) return 0;
+  return (sum < FREE_SHIPPING_MIN ? SHIPPING_FEE : 0) + (isIsland(zipcode) ? ISLAND_FEE : 0);
+}
+// 저장된 주문의 배송비 = 총 결제금액 - 상품 금액 합 (배송비를 받기 전의 주문은 0)
+function orderShipping(order) {
+  var goods = (order.items || []).reduce(function (s, x) { return s + (x.price || 0) * (x.qty || 1); }, 0);
+  return Math.max(0, (order.total_price || 0) - goods);
+}
+
 var Cart = (function () {
   var KEY = 'istek-cart';
 

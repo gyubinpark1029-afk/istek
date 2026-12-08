@@ -93,8 +93,11 @@
     var sum = orderItems.reduce(function (s, it) { return s + it.unit * it.qty; }, 0);
     document.getElementById('checkoutCount').textContent = '(' + orderItems.length + '개)';
     document.getElementById('checkoutSubtotal').textContent = won(sum);
-    document.getElementById('checkoutTotal').textContent = won(sum);
-    return sum;
+    var zip = form.zipcode.value;
+    var fee = shippingFee(sum, zip);
+    document.getElementById('checkoutShipping').textContent = won(fee) + (isIsland(zip) ? ' (제주·도서지역 추가 포함)' : '');
+    document.getElementById('checkoutTotal').textContent = won(sum + fee);
+    return sum + fee;
   }
 
   // "주문자 정보와 동일" → 회원 정보로 배송지 채우기
@@ -115,6 +118,7 @@
       });
       form.receiverName.focus();
     }
+    renderItems();
   });
 
   // 직접 고치면 "동일" 체크 해제
@@ -140,6 +144,7 @@
         form.address.value = addr;
         form.addressDetail.value = '';
         same.checked = false;
+        renderItems();
         setMsg(form.addressDetail, '');
         form.addressDetail.focus();
       }
@@ -308,6 +313,7 @@
         document.getElementById('buyerEmail').textContent = buyer.email || session.user.email;
         document.getElementById('buyerPhone').textContent = buyer.phone || '-';
         fillFromBuyer();
+        renderItems();
         form.depositor.value = buyer.name || '';
         form.hidden = false;
       });

@@ -194,7 +194,8 @@
       var foot = el('div', 'order-card__foot admin-foot');
       foot.appendChild(actions(o));
       var total = el('span');
-      total.appendChild(document.createTextNode('총 결제금액 '));
+      var fee = orderShipping(o);
+      total.appendChild(document.createTextNode((fee ? '배송비 ' + won(fee) + ' 포함 · ' : '') + '총 결제금액 '));
       total.appendChild(el('b', null, won(o.total_price)));
       foot.appendChild(total);
       card.appendChild(foot);

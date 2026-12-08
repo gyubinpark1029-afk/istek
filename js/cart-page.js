@@ -135,7 +135,10 @@
     var sel = selected();
     var sum = sel.reduce(function (s, it) { return s + it.unit * it.qty; }, 0);
     document.getElementById('cartSelectedCount').textContent = sel.length + '개';
-    document.getElementById('cartSum').textContent = won(sum);
+    var fee = shippingFee(sum);
+    document.getElementById('cartSubtotal').textContent = won(sum);
+    document.getElementById('cartShipping').textContent = won(fee);
+    document.getElementById('cartSum').textContent = won(sum + fee);
     allCheck.checked = list.length > 0 && sel.length === list.length;
   }
 
