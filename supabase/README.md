@@ -57,3 +57,36 @@ npx supabase functions deploy notify-inquiry --no-verify-jwt
 
 Resend에서 도메인을 인증하면 `MAIL_FROM=istek 문의 <inquiry@도메인>` 처럼 보내는 주소를 바꾸고,
 어떤 주소로도 보낼 수 있습니다. (`npx supabase secrets set MAIL_FROM=...` 후 재배포 불필요)
+
+---
+
+# 주문 메일 알림 설정
+
+주문이 접수(무통장입금)·결제 완료(카드)·취소되면 알림 메일이 옵니다.
+흐름: `orders` 표 수정 → 데이터베이스 웹훅 → `notify-order` 함수 → Resend가 메일 발송
+
+문의 알림을 이미 설정했다면 비밀 값(`RESEND_API_KEY`, `NOTIFY_TO`, `WEBHOOK_SECRET`)은 그대로 함께 씁니다.
+
+## 1. 함수 배포 (대시보드)
+
+`Edge Functions` > `Deploy a new function` > `Via Editor`
+
+- 함수 이름: `notify-order`
+- 내용: `supabase/functions/notify-order/index.ts` 전체를 붙여넣고 `Deploy`
+- 배포 후 함수 설정에서 `Verify JWT` 를 끕니다.
+
+(CLI를 쓴다면 `npx supabase functions deploy notify-order --no-verify-jwt`)
+
+## 2. 데이터베이스 웹훅 만들기
+
+`Database` > `Webhooks` > `Create a new hook`
+
+- Name: `notify-order`
+- Table: `orders`
+- Events: **`Update` 만** 체크 (Insert 아님)
+- Type: `Supabase Edge Functions` > 함수 `notify-order`
+- HTTP Headers: `x-webhook-secret` = `WEBHOOK_SECRET` 값과 똑같이 (문의 웹훅에 넣은 값)
+
+## 3. 확인
+
+사이트에서 무통장입금으로 테스트 주문을 하면 메일이 오고, 주문내역에서 취소하면 취소 메일이 옵니다.
