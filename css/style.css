@@ -994,6 +994,17 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
   .admin-info { padding: 10px 16px 4px; }
   .admin-foot { justify-content: flex-start; }
 }
+.admin-tabs { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.admin-tabs a { padding: 8px 20px; border: 1px solid #ccc; font-size: 14px; color: #555; }
+.admin-tabs a.is-active { border-color: var(--blue); background: var(--blue); color: #fff; }
+.admin-product { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid #eee; }
+.admin-product__info { flex: 1; min-width: 200px; }
+.admin-product__name { font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
+.admin-product__sub { margin-top: 3px; font-size: 13px; color: #777; }
+.admin-product__edit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.admin-product__price { width: 130px; height: 34px; padding: 0 8px; border: 1px solid #ccc; font: inherit; font-size: 14px; text-align: right; }
+.admin-product__active { display: flex; align-items: center; gap: 4px; }
+.admin-more { display: block; margin: 16px auto 0; }
 .my-admin { margin-top: 16px; text-align: right; font-size: 14px; }
 .my-admin a { padding: 8px 14px; border: 1px solid var(--blue); color: var(--blue); }
 .my-admin a:hover { background: var(--blue); color: #fff; }
