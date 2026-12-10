@@ -145,6 +145,23 @@
       <div class="my-logout-wrap">
         <button type="button" class="join-form__sub" id="logoutBtn">로그아웃</button>
       </div>
+
+      <!-- 회원 탈퇴 (js/mypage.js) -->
+      <details class="withdraw">
+        <summary>회원 탈퇴</summary>
+        <form id="withdrawForm" novalidate>
+          <ul class="withdraw__notice">
+            <li>회원 정보(이름, 연락처, 주소)와 로그인 계정이 삭제되며 되돌릴 수 없습니다.</li>
+            <li>주문·결제·문의 기록은 관련 법령에 따라 정해진 기간 동안 보관됩니다. (<a href="privacy.html">개인정보취급방침</a>)</li>
+            <li>탈퇴하면 주문내역과 문의 내역을 더 이상 조회할 수 없습니다.</li>
+            <li>처리 중인 주문이 있으면 탈퇴할 수 없습니다.</li>
+          </ul>
+          <label for="withdrawPassword">비밀번호 확인</label>
+          <input type="password" id="withdrawPassword" name="password" autocomplete="current-password">
+          <p class="withdraw__msg" id="withdrawMsg" role="alert"></p>
+          <button type="submit" class="withdraw__btn">탈퇴하기</button>
+        </form>
+      </details>
     </div>
   </section>
 

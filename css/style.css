@@ -1082,6 +1082,18 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
 .my-admin a { padding: 8px 14px; border: 1px solid var(--blue); color: var(--blue); }
 .my-admin a:hover { background: var(--blue); color: #fff; }
 
+/* ---------- 회원 탈퇴 ---------- */
+.withdraw { margin-top: 40px; text-align: center; font-size: 13px; color: #888; }
+.withdraw summary { display: inline-block; text-decoration: underline; cursor: pointer; }
+.withdraw form { max-width: 420px; margin: 16px auto 0; padding: 20px; border: 1px solid #e3e5ea; text-align: left; color: #444; }
+.withdraw__notice { margin-bottom: 16px; padding-left: 1.2em; list-style: disc; line-height: 1.7; }
+.withdraw__notice a { color: var(--blue); text-decoration: underline; }
+.withdraw label { display: block; margin-bottom: 6px; font-weight: 500; }
+.withdraw input { width: 100%; height: 42px; padding: 0 12px; box-sizing: border-box; border: 1px solid #ccc; font: inherit; font-size: 16px; }
+.withdraw__msg { min-height: 20px; margin-top: 6px; line-height: 20px; color: #c0392b; }
+.withdraw__btn { width: 100%; height: 42px; margin-top: 8px; border: 1px solid #c0392b; background: #fff; font: inherit; font-size: 14px; color: #c0392b; cursor: pointer; }
+.withdraw__btn:disabled { opacity: .5; cursor: default; }
+
 /* ---------- 문의 내역 / 문의 관리 ---------- */
 .inq-item { padding: 12px 20px 14px; text-align: left; }
 .inq-item summary { font-size: 15px; font-weight: 500; cursor: pointer; overflow-wrap: anywhere; }

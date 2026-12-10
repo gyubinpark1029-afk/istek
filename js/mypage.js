@@ -77,7 +77,49 @@
 
   // 다른 탭에서 로그아웃하면 로그인 화면으로
   supabaseClient.auth.onAuthStateChange(function (event) {
-    if (event === 'SIGNED_OUT') location.replace('login.html');
+    if (event === 'SIGNED_OUT' && !leaving) location.replace('login.html');
+  });
+
+  // 회원 탈퇴: 비밀번호를 다시 확인한 뒤 서버 함수 delete_my_account 호출 (db/2026-12-10_delete_account.sql)
+  var withdrawForm = document.getElementById('withdrawForm');
+  var withdrawMsg = document.getElementById('withdrawMsg');
+  var leaving = false; // 탈퇴 직후의 로그아웃은 로그인 화면이 아니라 메인으로
+
+  withdrawForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var password = withdrawForm.password.value;
+    withdrawMsg.textContent = '';
+    if (!password) {
+      withdrawMsg.textContent = '비밀번호를 입력해 주세요.';
+      return withdrawForm.password.focus();
+    }
+    var btn = withdrawForm.querySelector('.withdraw__btn');
+    btn.disabled = true;
+
+    supabaseClient.auth.getSession().then(function (res) {
+      return supabaseClient.auth.signInWithPassword({ email: res.data.session.user.email, password: password });
+    }).then(function (res) {
+      if (res.error) {
+        throw new Error(/invalid login credentials/i.test(res.error.message)
+          ? '비밀번호가 올바르지 않습니다.' : res.error.message);
+      }
+      if (!confirm('정말 탈퇴하시겠습니까? 삭제한 계정은 되돌릴 수 없습니다.')) {
+        btn.disabled = false;
+        return;
+      }
+      return supabaseClient.rpc('delete_my_account').then(function (r) {
+        if (r.error) throw r.error;
+        leaving = true;
+        alert('탈퇴가 완료되었습니다. 이용해 주셔서 감사합니다.');
+        // 서버의 계정은 이미 없으므로 이 브라우저의 로그인 정보만 지움
+        return supabaseClient.auth.signOut({ scope: 'local' }).then(function () {
+          location.replace('index.html');
+        });
+      });
+    }).catch(function (err) {
+      btn.disabled = false;
+      withdrawMsg.textContent = err.message;
+    });
   });
 
   document.getElementById('logoutBtn').addEventListener('click', function () {

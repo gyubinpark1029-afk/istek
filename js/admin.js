@@ -160,7 +160,7 @@
       card.appendChild(head);
 
       var info = el('div', 'admin-info');
-      info.appendChild(line('주문자', [b.name, b.phone, b.email].filter(Boolean).join(' / ')));
+      info.appendChild(line('주문자', o.auth_id ? [b.name, b.phone, b.email].filter(Boolean).join(' / ') : '탈퇴한 회원'));
       info.appendChild(line('받는 분', o.receiver_name + ' / ' + o.receiver_phone));
       info.appendChild(line('배송지', '(' + (o.zipcode || '-') + ') ' + (o.address || '') + ' ' + (o.address_detail || '')));
       if (o.memo) info.appendChild(line('배송 메모', o.memo));
@@ -240,7 +240,7 @@
       if (res.error) throw res.error;
       orders = res.data;
       var ids = orders.map(function (o) { return o.auth_id; })
-        .filter(function (id, i, arr) { return arr.indexOf(id) === i; });
+        .filter(function (id, i, arr) { return id && arr.indexOf(id) === i; }); // 탈퇴 회원의 주문은 id 없음
       if (!ids.length) return [];
       return supabaseClient.from('users').select('auth_id, name, email, phone').in('auth_id', ids)
         .then(function (r) { return r.error ? [] : r.data; });
