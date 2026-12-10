@@ -111,7 +111,8 @@ var Cart = (function () {
   // 담은 뒤 화면 아래에 잠깐 뜨는 알림 + 장바구니 숫자 톡 튀기
   var toastBox = null;
   var toastTimer = null;
-  function toast() {
+  // photo: 장바구니로 날아갈 상품 사진, button: 사진이 화면 밖일 때 출발할 버튼
+  function toast(photo, button) {
     if (!toastBox) {
       toastBox = document.createElement('div');
       toastBox.className = 'toast';
@@ -133,12 +134,48 @@ var Cart = (function () {
     toastBox.classList.add('is-show');
     hideLater();
 
+    fly(photo, button, bump);
+  }
+  function bump() {
     var badge = document.querySelector('.header__right .cart-badge');
     if (badge) {
       badge.classList.remove('is-bump');
       void badge.offsetWidth; // 연달아 담아도 다시 튀게
       badge.classList.add('is-bump');
     }
+  }
+  // 상품 사진의 복사본이 작아지며 헤더 장바구니 아이콘으로 날아감. 도착하면 done
+  function fly(photo, button, done) {
+    var icon = document.querySelector('.header__right a[href="cart.html"]');
+    if (!photo || !icon || !photo.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+
+    var from = photo.getBoundingClientRect();
+    var seen = Math.min(from.bottom, window.innerHeight) - Math.max(from.top, icon.getBoundingClientRect().bottom);
+    if (button && seen < from.height / 2) { // 사진이 반 넘게 가려졌으면 누른 버튼에서 출발
+      var b = button.getBoundingClientRect();
+      from = { left: b.left + b.width / 2 - 40, top: b.top + b.height / 2 - 40, width: 80, height: 80 };
+    }
+    var to = icon.getBoundingClientRect();
+    var dx = to.left + to.width / 2 - (from.left + from.width / 2);
+    var dy = to.top + to.height / 2 - (from.top + from.height / 2);
+
+    var copy = photo.cloneNode();
+    copy.removeAttribute('id');
+    copy.className = photo.classList.contains('ph') ? 'fly-img ph' : 'fly-img';
+    copy.alt = '';
+    copy.setAttribute('aria-hidden', 'true');
+    copy.style.cssText = 'left:' + from.left + 'px;top:' + from.top + 'px;width:' + from.width + 'px;height:' + from.height + 'px';
+    document.body.appendChild(copy);
+
+    var move = copy.animate([
+      { transform: 'none', opacity: 1 },
+      { transform: 'translate(' + dx * 0.4 + 'px,' + dy * 0.65 + 'px) scale(.4)', opacity: 1, offset: 0.45 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.08)', opacity: 0.5 }
+    ], { duration: 750, easing: 'cubic-bezier(.4, .1, .4, 1)' });
+    move.onfinish = move.oncancel = function () {
+      copy.remove();
+      done();
+    };
   }
   function hideLater() {
     clearTimeout(toastTimer);

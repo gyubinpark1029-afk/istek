@@ -1073,6 +1073,14 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
   .product-list > li, .plist-grid > li { transition: transform .25s ease; }
   .product__img { transition: transform .25s ease, box-shadow .25s ease; }
 }
+/* 장바구니로 날아가는 상품 사진 */
+.fly-img { position: fixed; z-index: 55; border-radius: 16px; object-fit: contain; background-color: #fff; box-shadow: 0 10px 30px rgba(10, 28, 77, .2); pointer-events: none; }
+.fly-img.ph { background-color: var(--ph); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-in { animation: card-in .5s ease backwards; }
+}
+@keyframes card-in { from { opacity: 0; transform: translateY(24px); } }
 @keyframes badge-bump {
   35% { transform: scale(1.7); }
   65% { transform: scale(.9); }

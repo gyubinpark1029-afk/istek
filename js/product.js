@@ -249,7 +249,7 @@
     document.getElementById('pdCart').addEventListener('click', function () {
       if (!checkOptions()) return;
       Cart.add(p.id, qty(), cartOpts());
-      Cart.toast();
+      Cart.toast(main.querySelector('.pd__img'), this);
     });
 
     // 바로 구매: 고른 구성·수량으로 장바구니에 넣고(이미 있으면 수량을 맞춤) 이 줄만 주문서로

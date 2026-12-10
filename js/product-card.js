@@ -57,7 +57,7 @@ function productCard(p) {
       addBtn.textContent = '장바구니 담기';
       addBtn.addEventListener('click', function () {
         Cart.add(p.id, 1);
-        Cart.toast();
+        Cart.toast(img, addBtn);
       });
     }
   }

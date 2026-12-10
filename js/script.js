@@ -83,8 +83,11 @@
       return;
     }
 
-    items.slice(0, RECOMMEND_COUNT).forEach(function (p) {
-      productList.appendChild(productCard(p));
+    items.slice(0, RECOMMEND_COUNT).forEach(function (p, i) {
+      var card = productCard(p);
+      card.classList.add('card-in'); // 하나씩 차례로 떠오름
+      card.style.animationDelay = (i * 0.1) + 's';
+      productList.appendChild(card);
     });
   }
 
