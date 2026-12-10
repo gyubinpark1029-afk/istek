@@ -622,6 +622,8 @@ a.join-form__submit { display: flex; align-items: center; justify-content: cente
 
 .order-list { margin-top: 32px; border: 1px solid #999; text-align: left; }
 .order-list h3 { padding: 14px 20px; background: #f6f6f6; border-bottom: 1px solid #e3e5ea; font-size: 16px; font-weight: 500; }
+/* 메인 After Service 의 문의 상자·지도: 연한 회색 테두리, 살짝 둥글게 */
+.order-list.service-box { border-color: #ddd; border-radius: 2px; overflow: hidden; }
 .order-list h3 small { margin-left: 4px; font-size: 13px; font-weight: 400; color: #888; }
 .order-empty { padding: 80px 0; text-align: center; font-size: 15px; color: #888; }
 
