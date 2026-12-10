@@ -55,18 +55,4 @@
 <line x1="1680" y1="807" x2="1680" y2="821" stroke="#fff" stroke-opacity="0.28" stroke-width="2"/>
 <line x1="1800" y1="807" x2="1800" y2="821" stroke="#fff" stroke-opacity="0.28" stroke-width="2"/>
 <line x1="0" y1="821" x2="1920" y2="821" stroke="#fff" stroke-opacity="0.2" stroke-width="2"/>
-<circle cx="1209" cy="573" r="20" fill="#fff" fill-opacity="0.04"/>
-<circle cx="639" cy="700" r="37" fill="#fff" fill-opacity="0.04"/>
-<circle cx="473" cy="109" r="12" fill="#fff" fill-opacity="0.08"/>
-<circle cx="341" cy="423" r="26" fill="#fff" fill-opacity="0.04"/>
-<circle cx="1405" cy="130" r="33" fill="#fff" fill-opacity="0.04"/>
-<circle cx="808" cy="186" r="20" fill="#fff" fill-opacity="0.09"/>
-<circle cx="1543" cy="248" r="42" fill="#fff" fill-opacity="0.04"/>
-<circle cx="757" cy="625" r="33" fill="#fff" fill-opacity="0.04"/>
-<circle cx="1899" cy="186" r="19" fill="#fff" fill-opacity="0.08"/>
-<circle cx="632" cy="243" r="13" fill="#fff" fill-opacity="0.04"/>
-<circle cx="1119" cy="206" r="32" fill="#fff" fill-opacity="0.05"/>
-<circle cx="870" cy="697" r="27" fill="#fff" fill-opacity="0.06"/>
-<circle cx="1664" cy="165" r="16" fill="#fff" fill-opacity="0.08"/>
-<circle cx="1570" cy="211" r="17" fill="#fff" fill-opacity="0.07"/>
 </svg>

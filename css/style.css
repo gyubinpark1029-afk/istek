@@ -88,6 +88,38 @@ a { color: inherit; text-decoration: none; }
 @keyframes hero-wave { to { transform: translateX(calc(var(--tile) * -1)); } }
 @keyframes hero-in { from { opacity: 0; transform: translateY(28px); } }
 
+/* 대표 제품 카드: 오른쪽에서 천천히 둥실거림 (화면이 좁으면 2개, 휴대폰에서는 숨김) */
+.hero__products { position: absolute; top: 44%; right: max(var(--gutter), calc((100% - var(--content)) / 2)); display: flex; gap: 18px; transform: translateY(-50%); }
+.hero__products li { width: 180px; }
+.hero__products li:nth-child(2) { margin-top: 56px; }
+.hero__products li:nth-child(3) { margin-top: 12px; }
+.hero__products a { display: block; padding: 12px 12px 16px; border-radius: 18px; background: #fff; color: #1d2433; text-align: center; box-shadow: 0 22px 44px rgba(5, 14, 46, .32); }
+.hero__products a:hover { box-shadow: 0 26px 52px rgba(5, 14, 46, .5); }
+.hero__products img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+.hero__products span { display: block; margin-top: 8px; font-size: 13px; color: #777; }
+.hero__products strong { display: block; margin-top: 2px; font-size: 17px; }
+@media (max-width: 1359px) {
+  .hero__products li { width: 160px; }
+  .hero__products li:nth-child(3) { display: none; }
+}
+
+/* 올라오는 물방울: span 은 히어로 높이의 세로 줄, 동그라미는 그 아래 끝에 붙어 같이 올라감 */
+.hero__bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero__bubbles span { position: absolute; top: 0; left: var(--x); width: var(--s); height: 100%; transform: translateY(calc(var(--p) * -1%)); }
+.hero__bubbles span::after { content: ""; position: absolute; top: 100%; width: var(--s); height: var(--s); border-radius: 50%; background: rgba(255, 255, 255, var(--o)); border: 1px solid rgba(255, 255, 255, var(--o)); box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__bubbles span { animation: bubble-rise var(--t) linear infinite; animation-delay: calc(var(--t) * var(--p) / -100); }
+  .hero__products li { animation: hero-in .8s ease .4s backwards; }
+  .hero__products li:nth-child(2) { animation-delay: .55s; }
+  .hero__products li:nth-child(3) { animation-delay: .7s; }
+  .hero__products a { animation: hero-float 6s ease-in-out infinite alternate; transition: box-shadow .2s; }
+  .hero__products li:nth-child(2) a { animation-delay: -2.5s; }
+  .hero__products li:nth-child(3) a { animation-delay: -4.5s; }
+}
+@media (max-width: 999px) { .hero__products { display: none; } }
+@keyframes bubble-rise { from { transform: translateY(0); } to { transform: translateY(-115%); } }
+@keyframes hero-float { from { transform: translateY(-8px); } to { transform: translateY(8px); } }
+
 /* ---------- 공통 섹션 ---------- */
 .section { max-width: var(--wrap); margin: 0 auto; padding: 100px 0 0; text-align: center; }
 .title { font-size: 64px; font-weight: 700; }
