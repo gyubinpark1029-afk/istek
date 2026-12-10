@@ -92,7 +92,59 @@
         foot.appendChild(btn);
       }
 
+      var again = el('button', 'order-card__cancel', '다시 담기');
+      again.type = 'button';
+      again.addEventListener('click', function () { reorder(o, again); });
+      foot.appendChild(again);
+
       rows.appendChild(card);
+    });
+  }
+
+  // 주문에는 고른 구성이 글("옵션명: 값 / 옵션명: 값")로 저장돼 있으므로, 지금 상품의 옵션에서 같은 글이 되는 선택을 찾음
+  // 못 찾으면(품절·옵션 변경) null
+  function optionsFromText(p, text) {
+    var groups = p.options || [];
+    function search(i, picks) {
+      if (i === groups.length) {
+        var opts = picks.slice();
+        while (opts.length && opts[opts.length - 1] === null) opts.pop();
+        return optionsValid(p, opts) && optionText(p, opts) === (text || '') ? opts : null;
+      }
+      var names = groups[i].values.map(function (v) { return v.name; }).filter(function (name) {
+        return (text || '').indexOf(groups[i].name + ': ' + name) !== -1;
+      });
+      if (!groups[i].required || !names.length) names.push(null);
+      for (var k = 0; k < names.length; k++) {
+        var found = search(i + 1, picks.concat(names[k]));
+        if (found) return found;
+      }
+      return null;
+    }
+    return search(0, []);
+  }
+
+  // 다시 담기: 지금 살 수 있는 상품만 같은 구성·수량으로 장바구니에 담음 (가격은 지금 가격)
+  function reorder(o, btn) {
+    btn.disabled = true;
+    Products.load().then(function (list) {
+      var added = 0;
+      var failed = [];
+      (o.items || []).forEach(function (item) {
+        var p = list.find(function (x) { return x.id === item.id; });
+        var opts = p && isBuyable(p) ? optionsFromText(p, item.options) : null;
+        if (!opts) { failed.push(item.name); return; }
+        Cart.add(p.id, item.qty || 1, opts);
+        added += 1;
+      });
+      if (added) Cart.toast();
+      if (failed.length) {
+        alert('아래 상품은 품절되었거나 구성이 바뀌어 담지 못했습니다.\n상품 화면에서 다시 확인해 주세요.\n\n- ' + failed.join('\n- '));
+      }
+    }).catch(function (err) {
+      alert('상품 정보를 불러오지 못했습니다. (' + err.message + ')');
+    }).then(function () {
+      btn.disabled = false;
     });
   }
 

@@ -17,7 +17,7 @@ PAGES = {
     'terms.html':     ('이스텍 온라인 쇼핑몰 이용약관.', True, True),
     'privacy.html':   ('이스텍 온라인 쇼핑몰 개인정보처리방침.', True, True),
 }
-PRIVATE = ['cart.html', 'checkout.html', 'login.html', 'mypage.html', 'orders.html',
+PRIVATE = ['cart.html', 'checkout.html', 'login.html', 'mypage.html', 'orders.html', 'inquiries.html',
            'profile.html', 'reset.html', 'signup.html']
 
 def esc(s):

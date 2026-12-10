@@ -1082,6 +1082,11 @@ a.product__cart { display: flex; align-items: center; justify-content: center; t
 .my-admin a { padding: 8px 14px; border: 1px solid var(--blue); color: var(--blue); }
 .my-admin a:hover { background: var(--blue); color: #fff; }
 
+/* ---------- 문의 내역 / 문의 관리 ---------- */
+.inq-item { padding: 12px 20px 14px; text-align: left; }
+.inq-item summary { font-size: 15px; font-weight: 500; cursor: pointer; overflow-wrap: anywhere; }
+.inq-item__content { margin-top: 10px; padding: 12px 14px; background: #f7f8fb; font-size: 14px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 /* ---------- 움직임 효과 ---------- */
 .partner-list a { display: block; }
 .partner-list a:hover p { color: var(--blue); }
