@@ -1,7 +1,7 @@
 // 주문서 작성: 장바구니에서 고른 상품 → 배송 정보 입력 → Supabase place_order 함수로 주문 저장
 (function () {
   // 무통장입금 안내 계좌 (주문서와 주문 완료 화면에 표시)
-  var BANK_INFO = '하나은행 19322011299 (예금주: 박도홍(이스텍))';
+  var BANK_INFO = '하나은행 19322011299 · 예금주 박도홍(이스텍)';
   var CHECKOUT_KEY = 'istek-checkout'; // 장바구니에서 넘겨준 주문할 줄의 key 목록 (cart.js 참고)
 
   var form = document.getElementById('checkoutForm');

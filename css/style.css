@@ -409,7 +409,8 @@ a.join-form__submit { display: flex; align-items: center; justify-content: cente
 .my-summary dl { flex: 1; padding: 24px 44px; }
 .my-summary dl + dl { border-left: 1px solid #e3e5ea; }
 .my-summary dl > div { display: flex; justify-content: space-between; gap: 20px; padding: 6px 0; font-size: 15px; }
-.my-summary dd { font-weight: 700; word-break: break-all; }
+.my-summary dt { flex-shrink: 0; }
+.my-summary dd { min-width: 0; font-weight: 700; text-align: right; word-break: break-all; }
 
 /* 나의 주문처리 현황 */
 .my-orders { margin-top: 20px; border: 1px solid #999; text-align: left; }
@@ -640,14 +641,16 @@ a.join-form__submit { display: flex; align-items: center; justify-content: cente
 .order-card__cancel { margin-left: 14px; padding: 6px 12px; border: 1px solid #bbb; background: #fff; font: inherit; font-size: 13px; color: #555; cursor: pointer; }
 .order-card__cancel:hover { border-color: #888; color: #222; }
 .order-card__cancel:disabled { opacity: .5; cursor: default; }
+/* 버튼이 두 개(취소·다시 담기)일 때 줄이 바뀌어도 가지런히 */
+.order-card__foot .order-card__cancel { margin-top: 6px; }
 
 @media (max-width: 768px) {
   .order-filter { padding: 14px; }
   .order-filter__status { width: 100%; }
   .order-filter__period { width: 100%; }
   .order-filter__period button { flex: 1; padding: 0; }
-  .order-filter__dates { flex: 1; }
-  .order-filter__dates input { flex: 1; min-width: 0; }
+  .order-filter__dates { flex: 1; min-width: 0; }
+  .order-filter__dates input { flex: 1; min-width: 0; width: 0; padding: 0 6px; }
   .order-filter__submit { width: 100%; }
   .order-filter select, .order-filter input { font-size: 16px; } /* iOS 자동 확대 방지 */
   .order-list { margin-top: 24px; }
