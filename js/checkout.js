@@ -250,6 +250,11 @@
   Array.prototype.forEach.call(form.querySelectorAll('input[name="payment"]'), function (r) {
     r.addEventListener('change', togglePayment);
   });
+  // 카드 결제를 켜기 전(js/toss-config.js)에는 무통장입금만 보임
+  if (!CARD_ENABLED) {
+    form.querySelector('input[name="payment"][value="무통장입금"]').checked = true;
+    form.querySelector('input[name="payment"][value="카드"]').closest('label').remove();
+  }
   togglePayment();
 
   // 카드 결제: 주문(결제대기)을 만든 뒤 토스페이먼츠 결제창 열기
